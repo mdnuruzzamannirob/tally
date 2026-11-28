@@ -14,7 +14,6 @@ import {
   CalendarDays,
   LayoutDashboard,
   LogOut,
-  Menu,
   Search,
   Settings,
 } from "lucide-react";
@@ -39,8 +38,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [logout, { isLoading }] = useLogoutMutation();
   const [updatePreferences] = useUpdatePreferencesMutation();
   const [searchOpen, setSearchOpen] = useState(false);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
   const [confirmLogout, setConfirmLogout] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
   const noticeRef = useRef<HTMLDivElement>(null);
   const [noticeHeight, setNoticeHeight] = useState(0);
   const { resolvedTheme, setTheme, theme } = useTheme();
@@ -54,7 +53,6 @@ export function AppShell({ children }: { children: ReactNode }) {
   const isActive = (href: string) =>
     pathname === href || (href !== "/dashboard" && pathname.startsWith(`${href}/`));
   const pageName = navigation.find(({ href }) => isActive(href))?.label ?? "Tally";
-  const closeDrawer = () => setDrawerOpen(false);
   const handleThemeChange = (nextTheme: string) => {
     if (nextTheme !== "light" && nextTheme !== "dark" && nextTheme !== "system") return;
     setTheme(nextTheme);
@@ -100,20 +98,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         <InstallPrompt />
       </div>
       <div className="min-h-dvh bg-background" style={{ paddingTop: noticeHeight }}>
-        {drawerOpen ? (
-          <button
-            aria-label="Close navigation"
-            className="fixed inset-x-0 bottom-0 z-30 bg-foreground/50 lg:hidden"
-            onClick={closeDrawer}
-            style={{ top: "var(--shell-notice-height)" }}
-            type="button"
-          />
-        ) : null}
         <aside
-          className={cn(
-            "fixed inset-y-0 left-0 z-40 flex w-65 -translate-x-full flex-col border-r border-border bg-card transition-transform duration-200 lg:w-60 lg:translate-x-0",
-            drawerOpen && "translate-x-0",
-          )}
+          className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-border bg-card lg:flex"
           style={{ top: "var(--shell-notice-height)" }}
         >
           <Link
@@ -131,7 +117,6 @@ export function AppShell({ children }: { children: ReactNode }) {
                     "bg-primary/10 text-primary hover:bg-primary/10 hover:text-primary",
                 )}
                 href={href}
-                onClick={closeDrawer}
                 key={href}
               >
                 <Icon className="size-4" />
@@ -169,6 +154,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <div className="ml-auto flex items-center gap-2">
                 <AppButton
                   aria-label="Open search"
+                  ref={searchButtonRef}
                   className="h-8 w-8 justify-center gap-2 overflow-hidden border-border! bg-background! px-2.5 text-muted-foreground hover:bg-muted! sm:w-56 sm:justify-start"
                   onClick={() => setSearchOpen(true)}
                   onKeyDown={(event) => {
@@ -216,6 +202,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </main>
         </div>
         <AppSearchDialog
+          returnFocusRef={searchButtonRef}
           onOpenChange={setSearchOpen}
           open={searchOpen}
           onSearch={(query) =>
@@ -242,7 +229,6 @@ export function AppShell({ children }: { children: ReactNode }) {
                 isActive(href) && "text-primary",
               )}
               href={href}
-              onClick={closeDrawer}
               key={href}
             >
               <Icon className="size-4" />

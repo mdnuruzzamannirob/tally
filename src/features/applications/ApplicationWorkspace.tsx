@@ -626,7 +626,7 @@ export function ApplicationWorkspace() {
                         {item.location || (item.remoteType ? humanize(item.remoteType) : "—")}
                       </span>
                       {item.nextFollowUpAt ? (
-                        <span className="inline-flex items-center gap-1 text-warning">
+                        <span className="inline-flex items-center gap-1 text-warning-text">
                           <CalendarClock className="size-3" />
                           {new Date(item.nextFollowUpAt).toLocaleDateString()}
                         </span>

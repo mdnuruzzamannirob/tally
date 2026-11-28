@@ -188,3 +188,21 @@ Raw reports: [`desktop 1`](./artifacts/lighthouse/login-desktop-final-1.json), [
 Current saved `pnpm audit` results show zero production findings in either workspace; the API full tree is also at zero. The web full tree has two high findings, both in Lighthouse/Puppeteer development-tool transitive `extract-zip`, for which the saved audit output listed no patched version. Audit raw files: [`web production`](../artifacts/dependency-audit/web-prod-final.json), [`web full tree`](../artifacts/dependency-audit/web-all-final.json), [`API production`](../artifacts/dependency-audit/api-prod-final.json), [`API full tree`](../artifacts/dependency-audit/api-all-final.json).
 
 ESLint and TypeScript checks passed in both workspaces; the Next production build and API TypeScript build passed. Remaining improvement areas are low frontend coverage (14.38% lines), mobile login LCP/TBT, broader accessibility and protected-route browser coverage, and the two development-only audit findings. Production usage/adoption/real-user latency still require deployed telemetry.
+
+## Career readiness engineering verification
+
+Current local results are in Section 11 of the [metrics inventory](PROJECT_METRICS_INVENTORY.md).
+
+- The shared workspace verification runner accepts `TALLY_VERIFY_OUTPUT` and uses
+  isolated frontend copies, fresh PostgreSQL fixtures, clean builds and scoped reruns.
+- [Production measurement script](scripts/measure-production.mjs) runs three
+  desktop/mobile Lighthouse samples for login and authenticated applications.
+  It requires the runner's local origins, synthetic credentials and artifact path.
+- The sibling API's `scripts/measure-local.ts` refuses non-local/non-phase test
+  databases, seeds a known workload, paces requests and captures SQL counts/plans.
+- Warm-up, cookies/storage reset, simulated throttling, dataset, runtime profile,
+  sample count, source snapshot and raw outputs must accompany any claimed result.
+  Do not compare these runs with older staging/stub measurements as an
+  optimization percentage.
+- Runtime-image size experiments use uncompressed Docker image sizes. Their
+  percentages describe packaging changes, not request latency or registry bytes.

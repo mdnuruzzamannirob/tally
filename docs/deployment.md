@@ -38,7 +38,20 @@ After deploying, verify sign-in, session refresh/reload, application search, an 
 
 ## Container assets
 
-The repository includes a [Dockerfile](../Dockerfile) and [Compose definition](../docker-compose.deploy.yml). The current Dockerfile does not forward the public API/app URLs as build arguments. Do not assume runtime `env_file` values configure the browser bundle. Review and verify that build configuration before choosing container hosting.
+The [Dockerfile](../Dockerfile) requires both public URLs as build arguments and
+embeds them at build time. The [Compose definition](../docker-compose.deploy.yml)
+forwards them from its interpolation environment:
+
+```sh
+docker compose --env-file .env.production -f docker-compose.deploy.yml build web
+docker compose --env-file .env.production -f docker-compose.deploy.yml up -d web
+```
+
+Use the public environment template and supply the intended origins before
+building. Runtime `env_file` values do not replace URLs already embedded in the
+browser bundle. Clean image verification checks that configured public URLs
+appear in the built client assets; actual hosted origin/cookie checks remain a
+release step.
 
 No Kubernetes manifests, hosted monitoring integration, registry publishing workflow, or automatic rollback system is supplied. Those are deployment decisions, not completed features.
 

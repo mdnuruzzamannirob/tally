@@ -25,5 +25,13 @@ jobs:
         run: pnpm typecheck
       - name: Unit tests
         run: pnpm test
+      - name: Contract compatibility
+        run: pnpm contract:check
+      - name: Format check
+        run: pnpm format:check
       - name: Production build
         run: pnpm build
+      - name: Install browser
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Public browser and accessibility checks
+        run: pnpm test:e2e

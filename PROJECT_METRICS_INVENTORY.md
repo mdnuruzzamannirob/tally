@@ -4,8 +4,8 @@
 
 **Purpose:** record which metrics an AI can accurately derive from this checkout, which measurements require running tools, and which require production telemetry. Counts below are repository snapshots, not claims about production behavior.
 
-Earlier sections retain their original snapshots. The latest cleanup and
-verification results are in Section 10; older source counts were not rewritten
+Earlier sections retain their original snapshots. The latest engineering
+verification results are in Section 11; older source counts were not rewritten
 to imply that those historical runs measured the current tree.
 
 ## 1. Repository-derived metrics
@@ -523,3 +523,137 @@ The public accessibility scans cover login, registration, forgot/reset password,
 ### Acceptance and limits
 
 The reviewed showcase paths have no known fake policy links or no-op search controls. Identified unreferenced scaffolding and duplicate operational instructions were removed or consolidated, retained candidates have an explicit purpose, and post-cleanup checks pass. Remaining work is Phase D's wider functional/security/accessibility/performance/CI evidence, then the demo and career documents. No new coverage, performance, dependency-audit, production-usage, or universal “AI-free” claim is inferred from cleanup.
+
+## 11. Career readiness Phase D — 28 November 2026
+
+**Status: complete for the local engineering-evidence scope.** D1–D5 were exercised with isolated fixtures, production frontend measurements, clean source/image builds, and recovery/runtime rehearsals. Real provider accounts, hosted GitHub Actions, public HTTPS deployment, real-user telemetry, and human assistive-technology testing were not verified. This is not a production-release sign-off.
+
+The working trees include the staged Phase C work and this phase's changes; no user staging was reset and no release commit or public deployment was created. Source/revision/test mapping is retained in [verification scope](../artifacts/phase-d-2026-11-28/verification-scope.json). Command timestamps and rerun history are in [results](../artifacts/phase-d-2026-11-28/results.json).
+
+### D1 — Functional correctness and security boundaries
+
+| Boundary                           | Verified evidence                                                                                                                                         | Limit                                                                                                                             |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Registration/verification/recovery | Hashed credentials and one-time tokens, concurrent registration/verification, reset consumption, session revocation, failed replacement-delivery behavior | Real email delivery is not exercised                                                                                              |
+| OAuth/account linking              | Google/GitHub state binding, verified profile requirements, matching-email/link behavior, unlink safety                                                   | Provider clients are simulated; live consent/callback dashboards are unverified                                                   |
+| Sessions and account isolation     | Rotation/replay, expiry, origin/custom-header checks, concurrent tabs, stale cache/profile/refresh rejection, logout race                                 | Cross-tab coordination requires Web Locks on HTTPS/localhost                                                                      |
+| Applications and related records   | Owned CRUD, filtering/pagination/status/history, archive rules, notes, tags, interview ownership, dashboard and preferences                               | Local PostgreSQL fixtures, not production adoption                                                                                |
+| Backup integrity                   | Portable export, canonical dates, old date compatibility, rejected input preserving data, actual export/reimport                                          | Added injected mid-transaction storage-failure test verifies real database rollback of deleted records, tags, and profile changes |
+| Error handling                     | Invalid/expired credentials, cross-account IDs, malformed input, conflicts, missing resources, service failure, client network interruption               | Cases are explicitly exercised, not an exhaustive penetration test                                                                |
+| Logging/environment                | Added real Pino-output redaction test; production environment guards, cookie configuration, health/request-ID/security-header checks                      | Hosted log sampling, ingress and real secrets remain deployment checks                                                            |
+
+Final API suites: **94 unit/health cases in 21 files**, **58 serial integration cases in 21 files**, and **147 unique cases across 41 files** after subtracting the five overlapping health cases. [Unit output](../artifacts/phase-d-2026-11-28/api-unit.log), [integration output](../artifacts/phase-d-2026-11-28/api-integration.log).
+
+The new rollback test injects a tag write failure through a Prisma query extension after real deletes/profile updates inside the repository transaction. The resulting HTTP 500 leaves original application IDs, tags, and profile unchanged. This tests a real transaction boundary while simulating the storage fault; no actual production outage is claimed.
+
+Security inspection confirmed bearer tokens remain in memory, refresh credentials are hashed at rest, cookie endpoints enforce allowed origin and `X-Requested-With`, and production environment validation requires secure cookies. Authentication-action rate limits use PostgreSQL in production; the global API limit remains per-process. The configured single trusted proxy hop must match deployment ingress. JWT expiry/replay tests and structured-log redaction pass; no universal security or vulnerability-free claim is made.
+
+### D2 — API/database measurements
+
+The compiled API ran in the isolated **test profile**, console mail/worker disabled, request logging at warn level, on Node 24.22.3 with PostgreSQL 16 Alpine. Dataset: **5,000 owned applications plus 2,500 other-owner applications**, 500 notes, 500 interviews, round-robin application statuses, 10% archived applications, and additional workflow fixtures. The raw report records CPU/model, memory, timing and workload settings.
+
+The local target was set before measurement: **p95 <250 ms and zero errors**. Each endpoint received three warm-up requests followed by **36 measured requests**, three lanes paced at 500 ms per lane, for approximately six seconds per endpoint and six requests/second. This deliberately bounded burst stays within the existing rate limiter. It is not a maximum-throughput or long-duration capacity test.
+
+| Endpoint                          |      p50 |      p95 | HTTP errors | Measured SQL calls/request |
+| --------------------------------- | -------: | -------: | ----------: | -------------------------: |
+| Application list, page size 20    |  9.71 ms | 18.25 ms |        0/36 |                          6 |
+| Application search, page size 20  | 29.11 ms | 42.92 ms |        0/36 |                          6 |
+| Dashboard                         | 17.31 ms | 23.23 ms |        0/36 |                         15 |
+| Upcoming interviews, page size 20 |  9.66 ms | 11.51 ms |        0/36 |                          5 |
+
+All four routes met the local target. SQL call counts were measured using `pg_stat_statements`, including transaction statements, with counters reset per endpoint; they are not inferred from repository method counts. Representative `EXPLAIN (ANALYZE, BUFFERS)` plans use the user/update index and incremental sorting. The captured base list/search SQL shapes took approximately 0.067/0.332 ms respectively; these representative queries omit some ORM relation/projection details and are not full endpoint timings.
+
+No new index/cache/infrastructure was introduced because the measured workload met the declared target and did not justify one. There is **no claimed API latency improvement percentage**: this is a local baseline, not a controlled optimization comparison. Shared-host load, small sample count, warm caches, pacing and the non-production API profile limit generalization.
+
+Raw evidence: [benchmark](../artifacts/phase-d-2026-11-28/api-benchmark.json), [plans](../artifacts/phase-d-2026-11-28/query-plans.json), [measurement script](../tally_api/scripts/measure-local.ts). An [initial repeated run](../artifacts/phase-d-2026-11-28/api-benchmark-initial.json) is retained as context, not a before value for a backend optimization.
+
+### D3 — Frontend quality and production lab measurements
+
+**75 frontend unit cases** pass. **Six live API/database browser cases** now include a real UI login/create/note/export/import/logout journey, keyboard search opening/closing and focus return, mobile navigation/content bounds, protected-page axe scans, a network-failure UI, concurrent refresh/logout, and API-backed search. **Fourteen public browser cases** pass, including automated axe scans on seven public routes. [Unit log](../artifacts/phase-d-2026-11-28/web-unit.log), [live log](../artifacts/phase-d-2026-11-28/live-browser.log), [public log](../artifacts/phase-d-2026-11-28/public-browser.log).
+
+Issues found and fixed during expanded verification:
+
+- Search dialog Escape did not restore focus to the initiating control. An explicit return-focus ref now restores it; the [before-fix failure](../artifacts/phase-d-2026-11-28/live-browser-before-focus-fix.log) and passing journey demonstrate the regression.
+- Desktop navigation was only translated off-screen on mobile and could remain in keyboard navigation. It is now display-hidden below the desktop breakpoint; the existing bottom navigation remains available. Unused drawer state was removed.
+- Lighthouse found light-theme muted-text contrast failures and low-contrast mobile follow-up dates. Darkened the light muted token and used the existing warning-text token for dates. [Before-fix contrast evidence](../artifacts/phase-d-2026-11-28/contrast-before-fix.json) is retained.
+
+The [390 px screenshot](../artifacts/phase-d-2026-11-28/application-mobile.png) was visually inspected after the navigation fix. Keyboard/focus and mobile bounds are checked through browser automation; this is not a human screen-reader test or accessibility certification. Protected detail/list axe scans supplement the public route scans.
+
+Lighthouse ran against a **production webpack build**, real local API/database, and a benchmark account owning 5,000 applications. Two routes × two viewports × three runs yielded **12 final raw reports**. Desktop simulation: RTT 40 ms, 10,240 Kbps, CPU 1×; mobile: RTT 150 ms, 1,638.4 Kbps, CPU 4×. Cookies were reset per run and reissued for authenticated runs; storage reset was disabled to preserve auth, so caches may be warm.
+
+| Route / viewport       | Performance median | Accessibility | Best practices | SEO | LCP median | TBT median | CLS |
+| ---------------------- | -----------------: | ------------: | -------------: | --: | ---------: | ---------: | --: |
+| Login / desktop        |                100 |           100 |             96 |  60 |     228 ms |       0 ms |   0 |
+| Login / mobile         |                 98 |           100 |             96 |  60 |     748 ms |     167 ms |   0 |
+| Applications / desktop |                100 |           100 |            100 |  60 |     382 ms |      18 ms |   0 |
+| Applications / mobile  |                 90 |           100 |            100 |  60 |   1,326 ms |     427 ms |   0 |
+
+Accessibility scored 100 in every final run on these measured routes. Login's best-practices deduction is the expected unauthenticated `/auth/refresh` 401 recorded by the browser console. SEO 60 reflects the preserved private-app no-index policy. The mobile application's TBT remains a measured profiling opportunity; a score of 90 is not a claim that all performance work is finished.
+
+[Medians and conditions](../artifacts/phase-d-2026-11-28/lighthouse-medians.json), [run summary](../artifacts/phase-d-2026-11-28/lighthouse-summary.json), [production measurement script](scripts/measure-production.mjs). The summary links each of the 12 sibling raw reports by filename. These runs differ from November 20 conditions; no historical performance improvement is claimed, and lab results are not field Web Vitals.
+
+### D4 — Notification processing
+
+Verified reminder deduplication, eligibility/archive checks, ownership/read state, one-owner concurrent leases, timezone formatting, lease expiry/reclaim, exhausted jobs, unverified accounts, opt-out, mandatory security alerts, stable delivery keys, exact exponential retry deadline, receipt persistence, and failure logging. Added [database lifecycle tests](../tally_api/tests/integration/notifications/reminder-lifecycle.database.test.ts) and expanded [delivery policy tests](../tally_api/tests/unit/notifications/notifications.test.ts).
+
+The worker is **at least once**. A five-minute lease and bounded retries do not guarantee exactly-once delivery after a crash or ambiguous provider acceptance. Only the Resend adapter forwards the stable job key in its idempotency header; other adapters can deliver duplicates on retries. Actual provider delivery and its retention/idempotency windows were not tested. The maintained [email/notification guide](../tally_api/docs/email-notifications.md) now states these boundaries.
+
+### D5 — Clean installation, CI, runtime deployment, and recovery
+
+Clean disposable Git snapshots were made from the current working trees, excluding private environment files/dependencies/build artifacts. Node **20.20.2** Docker stages performed fresh frozen installs, Prisma generation where applicable, builds, lint/type checks, unit checks and contracts. The normal local suite also passed on Node **24.22.3**. These are reproducible local CI equivalents, **not an observed GitHub Actions execution**. [Clean snapshot/image metadata](../artifacts/phase-d-2026-11-28/clean-images.json), [API Node 20 log](../artifacts/phase-d-2026-11-28/tally_api-node20-checks.log), [frontend Node 20 log](../artifacts/phase-d-2026-11-28/tally_web-node20-checks.log).
+
+The frontend CI workflow now includes format, contract, Chromium installation, and public browser/accessibility checks in addition to lint/types/unit/build. API CI already includes isolated database migration/integration, contract drift validation, boundaries, image build and release smoke. Existing supply-chain guards remain. Hosted execution, branch protection and repository permission policy remain unverified.
+
+Packaging defects found and resolved:
+
+- Frontend Docker builds now require and embed public API/app URLs, and Compose forwards build arguments. Clean image checks found the configured reserved test URLs in client assets. Private env files and measurement/test artifacts are excluded from the build context.
+- Runtime images used to copy development dependencies. Separate production-dependency stages now prune them; migration tooling remains in the API migration/build stage.
+- Frontend runtime images also copied approximately 490 MiB of compiler cache. The runtime copy now omits it and grants the non-root runtime ownership of its build output directory.
+
+| Observed uncompressed image                   |              Before |               After | Reduction |
+| --------------------------------------------- | ------------------: | ------------------: | --------: |
+| API: production dependency packaging          |   784,002,327 bytes |   694,143,672 bytes |    11.46% |
+| Frontend: compiler-cache exclusion experiment | 1,630,617,885 bytes | 1,062,769,138 bytes |    34.82% |
+
+These are the measured image IDs/sizes on the same Node 20 base, not compressed registry transfer sizes or throughput/cold-start improvements. The frontend before value already had dependency pruning; its percentage does not include the earlier pruning change. Images are still substantial and this does not establish a minimal image. [Before API](../artifacts/phase-d-2026-11-28/runtime-image-before.json), [frontend size breakdown/before](../artifacts/phase-d-2026-11-28/frontend-runtime-before-cache-cleanup.json), [final results](../artifacts/phase-d-2026-11-28/pruned-runtime-results.json).
+
+Final pruned API runtime starts in production mode as UID 1000, connects to the isolated database, preserves correlation/CORS/security headers, and creates/reads an owned application. The frontend runtime starts as UID 1001 and serves the login shell over HTTP. Both images lack Vitest, Lighthouse and extract-zip package directories; the frontend compiler cache is absent. Provider settings are synthetic and workers disabled. The connected browser journeys use the local Node 24 production frontend/API arrangement; Docker shell smoke is not a hosted OAuth/HTTPS rollout. [API runtime](../artifacts/phase-d-2026-11-28/runtime-deployment.json), [pruned runtime smoke](../artifacts/phase-d-2026-11-28/pruned-runtime-results.json).
+
+Recovery used PostgreSQL-version-matched `pg_dump`/`pg_restore` tools. All **16 public tables**, including migrations, had matching row counts and deterministic row-data digests after restoring the synthetic database to a separate target. The temporary dump and both databases' container were removed. This verifies local restore mechanics, not production retention, off-site copies, encryption/PITR or an actual version rollback. [Restore evidence](../artifacts/phase-d-2026-11-28/database-recovery.json), [recovery runbook](../tally_api/docs/recovery.md).
+
+### Current dependency findings
+
+Registry snapshot taken 28 November 2026:
+
+| Tree     | Production findings | Full-tree findings                                 |
+| -------- | ------------------: | -------------------------------------------------- |
+| API      |                   0 | 0                                                  |
+| Frontend |                   0 | **2 high** development-tool extract-zip advisories |
+
+The saved audit reports no patched version for those two advisories. No unsafe forced upgrade was applied. The affected development packages remain relevant to tooling security even though the final runtime image probes confirm they are not shipped there. This is an npm dependency audit, not an OS/container/host vulnerability scan or proof of no vulnerabilities. [Summary and advisory URLs](../artifacts/phase-d-2026-11-28/dependency-audits.json), [frontend full tree](../artifacts/phase-d-2026-11-28/tally_web-audit-all.json), [frontend production](../artifacts/phase-d-2026-11-28/tally_web-audit-production.json), [API full tree](../artifacts/phase-d-2026-11-28/tally_api-audit-all.json), [API production](../artifacts/phase-d-2026-11-28/tally_api-audit-production.json).
+
+### Evidence-backed achievement register
+
+The rows below describe project capability. Personal contribution/ownership and role-specific resume wording must be reconciled in Phase F; a measured project result does not by itself establish sole authorship.
+
+| ID   | Candidate claim                                                                                               | Status and evidence                                                                                    |
+| ---- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| D-A1 | Validated a full-stack login/application/note/backup/logout journey, including network and ownership failures | Verified locally; six real API/database browser scenarios plus integration suites                      |
+| D-A2 | Preserved existing data when backup restoration fails mid-transaction                                         | Verified with injected storage fault inside a real PostgreSQL transaction                              |
+| D-A3 | Benchmarked application list/search, dashboard and interviews against 7,500 synthetic applications            | Measured; p95 11.51–42.92 ms at the declared short paced local workload, not production capacity       |
+| D-A4 | Resolved keyboard focus/mobile-navigation/contrast issues and measured production routes                      | Verified/measured; automated accessibility results and 12 Lighthouse reports, not universal compliance |
+| D-A5 | Reduced observed API/frontend runtime image footprints by 11.46%/34.82% in packaging experiments              | Measured; exact image sizes/IDs, no runtime-speed claim                                                |
+| D-A6 | Validated non-root deployment and synthetic database recovery                                                 | Verified locally; production-mode API create/read, frontend shell, 16-table restore comparison         |
+| D-A7 | Tested reminder leasing, retry, timezone, preference and stale-job behavior                                   | Verified with simulated providers and real database leases; at-least-once limitations explicit         |
+| D-A8 | Added frontend CI format/contract/browser gates and verified clean Node 20 builds                             | Configured plus local equivalent checks; hosted CI execution unverified                                |
+
+### Completion and remaining work
+
+D1–D5 evidence is collected, identified in-scope defects were fixed, final checks passed, and limitations/residual findings are recorded. Temporary API/frontend/database/restore resources were removed; the generated images were retained only until final runtime checks and then cleaned up, with image identifiers preserved as evidence.
+
+[Resource cleanup](../artifacts/phase-d-2026-11-28/resource-cleanup.json) records
+removal of 12 task-created image tags while retaining the existing database,
+shared base images and build cache. [Final runtime teardown](../artifacts/phase-d-2026-11-28/pruned-runtime-cleanup.json)
+records cleanup of the separate pruned-image smoke environment.
+
+Still outside this local phase: public HTTPS rollout and real OAuth/email/webhook credentials, hosted GitHub Actions/branch controls, actual user adoption/uptime/field latency, provider-managed backup policy/PITR, human screen-reader review, broader browser-engine/theme testing, and mobile TBT profiling. Phase E prepares the recruiter demo; Phase F writes final career materials from the verified register. No production-readiness, real-user, maximum-capacity or fabricated improvement claim is implied.

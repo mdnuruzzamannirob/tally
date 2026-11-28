@@ -10,7 +10,14 @@ RUN pnpm install --frozen-lockfile
 FROM dependencies AS build
 
 COPY . .
-RUN pnpm build
+ARG NEXT_PUBLIC_API_URL
+ARG NEXT_PUBLIC_APP_URL
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL
+RUN test -n "$NEXT_PUBLIC_API_URL" && test -n "$NEXT_PUBLIC_APP_URL" && pnpm build
+
+FROM build AS production-dependencies
+RUN CI=true pnpm prune --prod --ignore-scripts && rm -rf .next/cache
 
 # Runtime stage: Minimal production image
 FROM node:20-alpine AS runtime
@@ -21,10 +28,10 @@ ENV PORT=3000
 ENV NEXT_TELEMETRY_DISABLED=1
 
 # Copy built application and dependencies
-COPY --from=build /app/.next ./.next
+COPY --from=production-dependencies --chown=1001:1001 /app/.next ./.next
 COPY --from=build /app/public ./public
 COPY --from=build /app/package.json ./
-COPY --from=build /app/node_modules ./node_modules
+COPY --from=production-dependencies /app/node_modules ./node_modules
 
 # Create non-root user for security
 RUN addgroup -g 1001 -S nodejs && \
