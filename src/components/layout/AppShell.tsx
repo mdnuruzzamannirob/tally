@@ -215,7 +215,13 @@ export function AppShell({ children }: { children: ReactNode }) {
             {children}
           </main>
         </div>
-        <AppSearchDialog onOpenChange={setSearchOpen} open={searchOpen} />
+        <AppSearchDialog
+          onOpenChange={setSearchOpen}
+          open={searchOpen}
+          onSearch={(query) =>
+            router.push(`/applications?${new URLSearchParams({ search: query })}`)
+          }
+        />
         <AppConfirmDialog
           description="Are you sure you want to log out of your Tally account?"
           onConfirm={() => void handleLogout()}

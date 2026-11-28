@@ -3,10 +3,13 @@ coverage
 node_modules
 playwright-report
 test-results
+artifacts/
 pnpm-lock.yaml
 contracts/openapi.json
 public/sw.js
 public/mockServiceWorker.js
 public/manifest.json
 docs/*.md
+!docs/README.md
+!docs/deployment.md
 docs/tally-uiux-demo (1).html

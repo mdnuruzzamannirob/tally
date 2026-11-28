@@ -84,7 +84,7 @@ describe("login form", () => {
     });
   });
 
-  it("registers an account after validating password and terms", async () => {
+  it("registers with validated credentials without nonexistent policy links", async () => {
     mocks.register.mockReturnValue({ unwrap: vi.fn().mockResolvedValue({}) });
     render(<RegisterForm />);
 
@@ -100,7 +100,8 @@ describe("login form", () => {
     fireEvent.change(screen.getByPlaceholderText("Repeat your password"), {
       target: { value: "StrongPass123!" },
     });
-    fireEvent.click(screen.getByRole("checkbox", { name: /I agree to the Terms/ }));
+    expect(document.querySelector('a[href="#"]')).toBeNull();
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Create account" }));
 
     await waitFor(() => {

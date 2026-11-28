@@ -1,7 +1,12 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { EmailInput, PasswordInput, PasswordStrength, SocialButtons } from "@/features/auth/AuthControls";
+import {
+  EmailInput,
+  PasswordInput,
+  PasswordStrength,
+  SocialButtons,
+} from "@/features/auth/AuthControls";
 
 describe("auth controls", () => {
   it("provides email semantics and toggles password visibility accessibly", () => {

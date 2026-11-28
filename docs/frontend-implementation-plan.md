@@ -1,5 +1,7 @@
 # Frontend Implementation Plan
 
+> Historical planning snapshot. Status tables and old test results below are not current verification. See [the documentation index](README.md) for maintained setup and evidence references.
+
 ## Tally
 
 This plan converts the frontend, UI/UX, PRD, operations, and Definition of Done

@@ -5,7 +5,13 @@ vi.mock("next/font/google", () => ({
   Pacifico: () => ({ className: "font-pacifico", variable: "--font-pacifico" }),
 }));
 
-import { AuthCard, AuthDivider, AuthFooter, AuthHeader, AuthLayout } from "@/features/auth/AuthLayout";
+import {
+  AuthCard,
+  AuthDivider,
+  AuthFooter,
+  AuthHeader,
+  AuthLayout,
+} from "@/features/auth/AuthLayout";
 
 describe("auth layout primitives", () => {
   it("provides a main landmark, card, title and footer for auth screens", () => {

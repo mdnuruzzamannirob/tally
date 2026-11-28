@@ -10,7 +10,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
-import { AppButton, AppCheckbox, AppField, AppInput, toast } from "@/components/app-ui";
+import { AppButton, AppField, AppInput, toast } from "@/components/app-ui";
 import { webEnv } from "@/lib/env";
 import {
   useForgotPasswordMutation,
@@ -148,7 +148,6 @@ export function LoginForm() {
 export function RegisterForm() {
   const router = useRouter();
   const [registerUser, { isLoading }] = useRegisterMutation();
-  const [terms, setTerms] = useState(false);
   const [password, setPassword] = useState("");
   const {
     register,
@@ -162,10 +161,6 @@ export function RegisterForm() {
   const confirmPasswordField = register("confirmPassword");
 
   const onSubmit = async (values: z.infer<typeof registerSchema>) => {
-    if (!terms) {
-      toast.error("Please agree to the Terms and Privacy Policy.");
-      return;
-    }
     try {
       const { confirmPassword: _confirmPassword, ...payloadValues } = values;
       const payload = { ...payloadValues, name: values.name?.trim() || undefined };
@@ -240,25 +235,7 @@ export function RegisterForm() {
               autoComplete="new-password"
               placeholder="Repeat your password"
             />
-          </AppField>{" "}
-          <AppCheckbox
-            aria-label="Agree to the Terms and Privacy Policy"
-            checked={terms}
-            label={
-              <span>
-                I agree to the{" "}
-                <Link className="text-primary hover:underline" href="#">
-                  Terms
-                </Link>{" "}
-                &{" "}
-                <Link className="text-primary hover:underline" href="#">
-                  Privacy Policy
-                </Link>
-              </span>
-            }
-            onCheckedChange={(value) => setTerms(value === true)}
-            size="sm"
-          />
+          </AppField>
           <AppButton className="h-10 w-full" loading={isLoading} type="submit">
             {isLoading ? "Creating account..." : "Create account"}
           </AppButton>

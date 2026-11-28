@@ -148,6 +148,10 @@ The API coverage script now includes `--no-file-parallelism` so integration test
 
 ## 8. Improvement snapshot (20 November 2026)
 
+The measurements and dependency-audit findings in this section are historical.
+They were not refreshed by the later career-readiness cleanup. Current execution
+results are recorded in [the metrics inventory](PROJECT_METRICS_INVENTORY.md).
+
 The changes and current report are summarized in [`PROJECT_METRICS_INVENTORY.md`](./PROJECT_METRICS_INVENTORY.md#7-improvement-snapshot-20-november-2026). This section records the latest completed runs.
 
 ### Tests and coverage

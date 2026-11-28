@@ -12,9 +12,15 @@ describe("app-ui AppButton", () => {
   it("maps semantic tones and sizes to the shared button primitive", () => {
     render(
       <>
-        <AppButton size="xs" tone="danger">Delete</AppButton>
-        <AppButton size="lg" tone="success">Saved</AppButton>
-        <AppButton size="icon" tone="outline" aria-label="More actions">⋯</AppButton>
+        <AppButton size="xs" tone="danger">
+          Delete
+        </AppButton>
+        <AppButton size="lg" tone="success">
+          Saved
+        </AppButton>
+        <AppButton size="icon" tone="outline" aria-label="More actions">
+          ⋯
+        </AppButton>
       </>,
     );
 

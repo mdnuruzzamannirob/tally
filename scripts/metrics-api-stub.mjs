@@ -6,7 +6,10 @@ const port = Number(process.env.METRICS_API_STUB_PORT ?? 59999);
 const server = createServer((request, response) => {
   response.setHeader("Access-Control-Allow-Origin", webOrigin);
   response.setHeader("Access-Control-Allow-Credentials", "true");
-  response.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type, X-Requested-With");
+  response.setHeader(
+    "Access-Control-Allow-Headers",
+    "Authorization, Content-Type, X-Requested-With",
+  );
   response.setHeader("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS");
   response.setHeader("Vary", "Origin");
 

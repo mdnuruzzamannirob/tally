@@ -1,16 +1,24 @@
-# Tally Web Documentation
+# Tally Web documentation
 
-These files are tracked with the standalone web repository.
+Maintained entry points:
 
-- `prd.md` — shared product requirements snapshot
-- `frontend-spec.md` — Next.js architecture and API-consumption contract
-- `ui-ux-spec.md` — visual, responsive, and accessibility requirements
-- `definition-of-done.md` — frontend release checks
-- `frontend-implementation-plan.md` — phased frontend delivery plan
+- [Project setup](../README.md)
+- [Deployment](deployment.md)
+- [API contract](../contracts/README.md)
+- [Verification evidence](../PROJECT_METRICS_INVENTORY.md)
+- [Measurement methods](../METRICS_EXECUTION_GUIDE.md)
+- [Authentication behavior](../src/features/auth/README.md)
 
-The authoritative runtime API behavior is consumed through the documented HTTP
-contract. Coordinate endpoint/payload changes with the separate `api` repository.
+Design references describe intended behavior rather than a verified release:
 
-For every API change, pin the released `contracts/openapi.json` OpenAPI 3.1
-artifact before updating RTK Query endpoint types or frontend behavior. Swagger
-UI is available from the API at `/api/v1/docs`.
+- [Product requirements](prd.md)
+- [Frontend architecture](frontend-spec.md)
+- [UI/UX requirements](ui-ux-spec.md)
+- [Release checklist](definition-of-done.md)
+
+Historical planning snapshots are retained for context: [implementation plan](frontend-implementation-plan.md), [UI refactor](tally-web-refactor-plan.md), and [refactor baseline](refactor-baseline.md). Their old status tables and test counts do not describe the current checkout.
+
+The separate API repository owns the OpenAPI artifact. Pin a released contract before changing corresponding client types or behavior. The API serves Swagger UI at `/api/v1/docs`.
+
+The HTML prototypes in this directory are historical design references, not
+deployed applications or current feature implementations.

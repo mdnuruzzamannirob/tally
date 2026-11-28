@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import contract from "../../contracts/openapi.json";
 
 import {
   applicationLabels,
@@ -12,7 +13,9 @@ import {
 
 describe("application configuration", () => {
   it("defines a label, tone, and board accent for every status", () => {
-    expect(applicationStatuses).toHaveLength(7);
+    expect(applicationStatuses).toEqual(
+      contract.components.schemas.CreateApplication.properties.status.enum,
+    );
     for (const status of applicationStatuses) {
       expect(applicationLabels[status]).toBeTruthy();
       expect(applicationTones[status]).toBeTruthy();
@@ -21,8 +24,12 @@ describe("application configuration", () => {
   });
 
   it("exports supported workplace and employment values", () => {
-    expect(remoteTypes).toEqual(["ONSITE", "REMOTE", "HYBRID"]);
-    expect(employmentTypes).toEqual(["FULL_TIME", "CONTRACT", "INTERNSHIP"]);
+    expect(remoteTypes).toEqual(
+      contract.components.schemas.CreateApplication.properties.remoteType.enum,
+    );
+    expect(employmentTypes).toEqual(
+      contract.components.schemas.CreateApplication.properties.employmentType.enum,
+    );
   });
 
   it("humanizes underscore-separated values", () => {
