@@ -6,6 +6,8 @@ test-results
 artifacts/
 pnpm-lock.yaml
 contracts/openapi.json
+# Retained execution evidence must preserve its original bytes and hashes.
+docs/career/evidence/*.json
 public/sw.js
 public/mockServiceWorker.js
 public/manifest.json
