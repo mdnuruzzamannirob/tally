@@ -2,6 +2,7 @@ import { baseApi } from "./base-api";
 import type { ApiEnvelope } from "@/types/api.types";
 import type { AuthSession, CurrentUser } from "@/types/auth.types";
 import type { ConnectedAccounts } from "@/types/auth.types";
+import { clearSession, setCurrentUser, type AuthState } from "@/store/slices/auth.slice";
 
 type MessageResponse = Record<string, never>;
 
@@ -23,6 +24,23 @@ export const authApi = baseApi.injectEndpoints({
     }),
     currentUser: build.query<CurrentUser, void>({
       query: () => "/auth/me",
+      async onQueryStarted(_arg, { dispatch, getState, queryFulfilled }) {
+        const initialAuth = (getState() as unknown as { auth: AuthState }).auth;
+        const generation = initialAuth.generation;
+        try {
+          const { data } = await queryFulfilled;
+          if ((getState() as unknown as { auth: AuthState }).auth.generation === generation) {
+            dispatch(setCurrentUser(data));
+          }
+        } catch {
+          if (
+            !initialAuth.initialized &&
+            (getState() as unknown as { auth: AuthState }).auth.generation === generation
+          ) {
+            dispatch(clearSession());
+          }
+        }
+      },
       transformResponse: (response: ApiEnvelope<CurrentUser>) => {
         if (!response.success) throw new Error(response.message);
         return response.data;

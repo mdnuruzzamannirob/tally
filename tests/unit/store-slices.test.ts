@@ -27,10 +27,7 @@ const user = {
 describe("auth state transitions", () => {
   it("sets session and user state", () => {
     const initial = authReducer(undefined, { type: "init" });
-    const withSession = authReducer(
-      initial,
-      setSession({ accessToken: "token", user }),
-    );
+    const withSession = authReducer(initial, setSession({ accessToken: "token", user }));
     expect(withSession).toMatchObject({ accessToken: "token", user, initialized: true });
 
     expect(authReducer(initial, setCurrentUser(user))).toMatchObject({ user, initialized: true });
@@ -44,6 +41,7 @@ describe("auth state transitions", () => {
       accessToken: null,
       user: null,
       initialized: true,
+      generation: 1,
     });
   });
 });

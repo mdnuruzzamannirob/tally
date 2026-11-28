@@ -6,23 +6,31 @@ export const exportImportApi = baseApi.injectEndpoints({
     exportJson: build.mutation<{ blob: Blob; filename: string }, void>({
       query: () => ({
         url: "/export/json",
-        responseHandler: async (response) => ({
-          blob: await response.blob(),
-          filename:
-            response.headers.get("content-disposition")?.match(/filename="?([^";]+)"?/i)?.[1] ??
-            "tally-backup.json",
-        }),
+        responseHandler: async (response) =>
+          response.ok
+            ? {
+                blob: await response.blob(),
+                filename:
+                  response.headers
+                    .get("content-disposition")
+                    ?.match(/filename="?([^";]+)"?/i)?.[1] ?? "tally-backup.json",
+              }
+            : response.json(),
       }),
     }),
     exportCsv: build.mutation<{ blob: Blob; filename: string }, void>({
       query: () => ({
         url: "/export/csv",
-        responseHandler: async (response) => ({
-          blob: await response.blob(),
-          filename:
-            response.headers.get("content-disposition")?.match(/filename="?([^";]+)"?/i)?.[1] ??
-            "tally-applications.csv",
-        }),
+        responseHandler: async (response) =>
+          response.ok
+            ? {
+                blob: await response.blob(),
+                filename:
+                  response.headers
+                    .get("content-disposition")
+                    ?.match(/filename="?([^";]+)"?/i)?.[1] ?? "tally-applications.csv",
+              }
+            : response.json(),
       }),
     }),
     importJson: build.mutation<Record<string, never>, ExportBackup>({

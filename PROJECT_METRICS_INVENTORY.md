@@ -292,3 +292,98 @@ The remaining web findings are development-tool transitive `extract-zip` finding
 - Resolve the two web development-tree audit findings when the upstream dependency chain publishes a patched compatible release.
 - Add broader accessibility coverage beyond the seven current routes, then run manual keyboard and screen-reader checks.
 - Add controlled browser performance coverage for representative protected pages. Production telemetry metrics still require an instrumented deployment.
+
+## 8. Career readiness Phase A baseline — 28 November 2026
+
+**Outcome:** Baseline execution and inventory are recorded. The normal clean-setup exit gate remains **blocked by Prisma CLI configuration loading**. A green release or completed career-readiness plan is not claimed. No application source was fixed or cleaned in this phase.
+
+### Scope, revisions, and preservation
+
+| Repository | Baseline HEAD                              | Pre-existing working changes                                   |
+| ---------- | ------------------------------------------ | -------------------------------------------------------------- |
+| API        | `b00fb55b9ba934495991d07f79fd1fcc36478208` | Modified Compose configuration; untracked dated Compose backup |
+| Web        | `815153eb9e989acd872e17b0e12f496ee2c5c08f` | Modified offline and UI preview pages                          |
+
+Checks apply to these working trees, including the pre-existing edits, rather than pristine HEAD checkouts. Initial tracked-file SHA-256 hashes and Git status were captured before execution. A subsequent comparison found **zero tracked-file content changes** in either repository before this reporting update. Existing edits were preserved. Build outputs and incremental caches were generated in their normal ignored locations; dependencies and lockfiles were not modified.
+
+Evidence: [initial state](../artifacts/phase-a-2026-11-28/initial-state.json), [source preservation](../artifacts/phase-a-2026-11-28/source-preservation.json), [inventory](../artifacts/phase-a-2026-11-28/inventory.json), [commands/results](../artifacts/phase-a-2026-11-28/results.json).
+
+### Toolchain and environment isolation
+
+- The sandbox could not see the host's Node/pnpm installation. Approved host execution located it; no installation was needed.
+- Baseline checks used installed **Node 24.22.3** and project-pinned **pnpm 9.15.0**. The host's default Node is 26.13.1; its global pnpm reports 12.21.0 outside a project, but project invocations select 9.15.0. Both package manifests declare Node `>=20.9.0` and pnpm `>=9.0.0`; lockfile format is 9.0. Installed and repository lockfile bytes match in both projects.
+- CI and Dockerfiles currently use Node 20. This run does not establish Node 20 or clean-install parity. Node 24 was chosen from installed runtimes; no manifest or global toolchain setting was changed.
+- Read the frontend agent instructions and installed Next.js installation/environment guides. Reviewed package scripts, environment templates, test setup/helpers, Prisma config, CI, contract scripts, release smoke, deployment docs, and existing metrics.
+- Neither project has a root `preinstall`, `install`, `postinstall`, or `prepare` hook. Selected installed dependencies have expected lifecycle entries, including Prisma preinstall, bcrypt native installation, and MSW postinstall. This is a bounded lifecycle inventory, not a full supply-chain security audit. Existing module metadata reports no pending builds.
+- Only environment template keys and private environment filenames were inventoried. Private credential values were not published or copied into evidence.
+- The API baseline explicitly overrode `DATABASE_URL`, `TEST_DATABASE_URL`, and `MIGRATION_DATABASE_URL` to a **new disposable PostgreSQL 16 Alpine container**, bound to a random loopback port with tmpfs storage. Existing port-5432 PostgreSQL was not used by tests.
+- Real provider/OAuth credentials were overridden with empty values, `EMAIL_PROVIDER=console`, and `NOTIFICATION_WORKER_ENABLED=false`. Worker/provider behavior in tests is mocked or explicitly controlled by fixtures.
+- The frontend used `NEXT_PUBLIC_API_URL=http://127.0.0.1:59999/api/v1` and a local app URL to avoid configured remote API access during build. No server or performance measurement is implied.
+
+Both temporary containers used across the initial attempt and continuation were stopped and automatically removed. The existing `tally-postgres` container remained running. See [database isolation](../artifacts/phase-a-2026-11-28/database-isolation.json), [cleanup](../artifacts/phase-a-2026-11-28/database-cleanup.json), and [reproduction runner](../artifacts/phase-a-2026-11-28/run-baseline.py).
+
+### Executed baseline checks
+
+All checks below used existing package scripts. Logs retain output, timestamps, duration, and command exit codes. No skipped test cases were reported in the successful suites.
+
+| Area                    | Command                   | Result                                                 | Evidence                                                                                                                                         |
+| ----------------------- | ------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Web lint                | `pnpm lint`               | PASS                                                   | [log](../artifacts/phase-a-2026-11-28/web-lint.log)                                                                                              |
+| Web typecheck           | `pnpm typecheck`          | PASS before and after build                            | [before](../artifacts/phase-a-2026-11-28/web-typecheck-before-build.log), [after](../artifacts/phase-a-2026-11-28/web-typecheck-after-build.log) |
+| Web unit tests          | `pnpm test`               | 15 files, **62 passed**                                | [log](../artifacts/phase-a-2026-11-28/web-unit.log)                                                                                              |
+| Web contract lock       | `pnpm contract:check`     | PASS                                                   | [log](../artifacts/phase-a-2026-11-28/web-contract.log)                                                                                          |
+| Web formatting          | `pnpm format:check`       | **FAIL: 26 files**                                     | [log](../artifacts/phase-a-2026-11-28/web-format.log)                                                                                            |
+| Web production build    | `pnpm build`              | PASS; 14 application pages plus not-found              | [log](../artifacts/phase-a-2026-11-28/web-build.log)                                                                                             |
+| API Prisma schema       | `pnpm db:validate`        | **FAIL: CLI config loading**                           | [log](../artifacts/phase-a-2026-11-28/api-schema.log)                                                                                            |
+| API Prisma deployment   | `pnpm db:deploy`          | **FAIL: CLI config loading**                           | [log](../artifacts/phase-a-2026-11-28/api-migrations.log)                                                                                        |
+| API lint                | `pnpm lint`               | PASS                                                   | [log](../artifacts/phase-a-2026-11-28/api-lint.log)                                                                                              |
+| API typecheck           | `pnpm typecheck`          | PASS                                                   | [log](../artifacts/phase-a-2026-11-28/api-typecheck.log)                                                                                         |
+| API unit/health tests   | `pnpm test:unit`          | 20 files, **80 passed**                                | [log](../artifacts/phase-a-2026-11-28/api-unit.log)                                                                                              |
+| API integration tests   | `pnpm test:integration`   | 20 files, **53 passed**, serial, SQL fallback database | [log](../artifacts/phase-a-2026-11-28/api-integration.log)                                                                                       |
+| API contracts           | `pnpm contracts:validate` | OpenAPI and Postman PASS                               | [log](../artifacts/phase-a-2026-11-28/api-contracts.log)                                                                                         |
+| API identity boundary   | `pnpm audit:identity`     | PASS                                                   | [log](../artifacts/phase-a-2026-11-28/api-identity-boundary.log)                                                                                 |
+| API repository boundary | `pnpm audit:repository`   | PASS                                                   | [log](../artifacts/phase-a-2026-11-28/api-repository-boundary.log)                                                                               |
+| API formatting          | `pnpm format`             | PASS                                                   | [log](../artifacts/phase-a-2026-11-28/api-format.log)                                                                                            |
+| API production build    | `pnpm build`              | PASS                                                   | [log](../artifacts/phase-a-2026-11-28/api-build.log)                                                                                             |
+
+API suite totals overlap: the five health tests run in both unit and integration commands. Thus **133 executions correspond to 128 unique cases across 39 unique files**, not 133 distinct tests. Existing passing tests do not disprove the four outstanding review candidates.
+
+The API and frontend OpenAPI files are byte-identical and expose **53 operations**. OpenAPI and Postman were regenerated in a temporary copy and matched the checked-in API artifacts byte-for-byte, without rewriting source contracts. See [comparison](../artifacts/phase-a-2026-11-28/contract-generation.json) and [generation output](../artifacts/phase-a-2026-11-28/api-contract-generation.log).
+
+### Pre-existing failures and setup limitation
+
+**A-01 — Prisma CLI failure:** Both schema validation and migration deployment fail while loading config with `TypeError: Cannot read properties of undefined (reading 'right')`. A diagnostic validation on host-default Node 26.13.1 showed the same error as Node 24.22.3; the root cause remains unverified. This is not established as an application business-logic defect, and no dependency override or source fix was made.
+
+To avoid losing database-test coverage, a fresh temporary database received all six checked-in migration SQL files in order through `psql -v ON_ERROR_STOP=1`. All six SQL applications passed; serial integration tests then passed. **This does not validate Prisma migration history, prove `db:deploy` works, or establish a normal fresh setup.** The standard setup gate stays blocked. See [fallback method](../artifacts/phase-a-2026-11-28/sql-fallback.json) and per-migration logs beside it.
+
+**A-02 — Frontend formatting:** 20 Lighthouse output files and six script/component/test files are flagged. Exact paths are in the formatting log. None were reformatted or removed. This failure existed before this task changed project documents.
+
+The runner stopped the initial API sequence at migration failure, completed the independent web sequence, and removed its temporary container. An API-only continuation recorded the same failure, applied the explicit SQL fallback to a second new container, and completed remaining checks. Duplicate attempt entries in the result manifest reflect that history; they are not additional successful tests.
+
+### Existing inventory and CI observations
+
+- Inventory found 39 API test files and 19 frontend test/spec files: 15 frontend Vitest files and four browser specs. Documentation inventory contains 15 API and nine frontend documents. Counts are source snapshots, not completeness guarantees.
+- API CI already provisions PostgreSQL, installs frozen dependencies, generates the client, applies migrations, regenerates/checks contracts, runs boundaries/lint/types/format/tests/build, builds the runtime image, and executes a health smoke test. An actual GitHub Actions run was not triggered or inspected here.
+- Web CI runs frozen install, lint, typecheck, unit tests, and production build. Its current workflow omits frontend formatting, contract-lock checking, and browser tests; these are later CI improvement candidates.
+- Supply-chain guard workflows exist in both repositories and inspect tracked campaign indicators, appended executable content, and font signatures. Their presence is not a clean security finding.
+- The release smoke script checks health/database connectivity, request ID, CORS, and security headers; it is not a full business-flow E2E test. It was inspected, not executed in this phase.
+- Deployment documents describe multiple approaches, while the frontend README names Vercel. Canonical deployment guidance needs reconciliation later. Production-readiness shell scripts include legacy `docker-compose` assumptions; they were inspected, not executed.
+- Several feature README files contain headings only. Existing frontend README also refers to `../api`, although the sibling folder here is named `tally_api`. These are documentation cleanup candidates, not changes made now.
+- Historical Lighthouse files inspected have 20 November 2026 fetch timestamps. Coverage, browser/a11y results, dependency audits, and performance results in earlier sections remain historical; none were re-measured here.
+
+### Phase A completion record
+
+| Planned item                                         | Status                                                    |
+| ---------------------------------------------------- | --------------------------------------------------------- |
+| Revisions, working-tree changes, and preservation    | DONE with hashes and Git status                           |
+| Applicable instructions/framework guidance           | DONE for baseline scope                                   |
+| Toolchain restoration/version check                  | DONE through approved host execution                      |
+| Templates/lifecycle inventory                        | DONE with secret values excluded                          |
+| Isolated disposable test database                    | DONE; SQL fallback disclosed; containers removed          |
+| Lint/types/unit/contracts/production builds          | DONE; passes and failures recorded above                  |
+| Serial database integration checks                   | DONE against checked-in SQL, not successful Prisma deploy |
+| CI/docs/smoke/features/contracts/evidence inspection | DONE within stated scope                                  |
+| Baseline failure attribution                         | DONE; no source changes before checks                     |
+| Normal reproducible fresh-setup exit gate            | **BLOCKED: Prisma CLI config failure A-01**               |
+
+Next work is to diagnose A-01 as a setup prerequisite, then reproduce Phase B review candidates. Frontend formatting belongs to the bounded cleanup work. Phase B fixes, clean installation/Node-20 CI parity, live smoke/E2E, coverage refresh, performance, production readiness, and career documents remain unfinished.
