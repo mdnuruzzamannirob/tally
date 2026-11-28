@@ -1,6 +1,7 @@
 import { expect, test, type BrowserContext } from "@playwright/test";
 
 const api = process.env.PHASE_B_API_URL!;
+const origin = process.env.PHASE_B_WEB_ORIGIN ?? "http://127.0.0.1:3010";
 const credentials = { email: "phase-b@example.test", password: "Phase-B-test-password-123!" };
 
 async function signIn(context: BrowserContext) {
@@ -24,10 +25,12 @@ test("two tabs serialize real cookie rotation, while revoked-token replay is sti
   });
   const statuses: number[] = [];
   context.on("response", (response) => {
-    if (response.url().endsWith("/auth/refresh")) statuses.push(response.status());
+    if (response.url().endsWith("/auth/refresh") && response.request().method() === "POST")
+      statuses.push(response.status());
   });
   let calls = 0;
   await context.route("**/auth/refresh", async (route) => {
+    if (route.request().method() !== "POST") return route.continue();
     if (++calls === 1) {
       started();
       await pending;
@@ -53,7 +56,7 @@ test("two tabs serialize real cookie rotation, while revoked-token replay is sti
 
   const replay = await context.request.post(`${api}/auth/refresh`, {
     headers: {
-      Origin: "http://127.0.0.1:3000",
+      Origin: origin,
       "X-Requested-With": "XMLHttpRequest",
       Cookie: `tally_rt=${oldToken}`,
     },
@@ -77,24 +80,39 @@ test("logout invalidates another tab's pending refresh and revokes its rotated c
     started = resolve;
   });
   await context.route("**/auth/refresh", async (route) => {
+    if (route.request().method() !== "POST") return route.continue();
+    const response = await route.fetch();
+    expect(response.status()).toBe(200);
     started();
     await pending;
-    await route.continue();
+    await route.fulfill({ response });
   });
   const second = await context.newPage();
+  const refreshSettled = Promise.race([
+    second.waitForResponse(
+      (response) =>
+        response.url().endsWith("/auth/refresh") && response.request().method() === "POST",
+    ),
+    second.waitForEvent(
+      "requestfailed",
+      (request) => request.url().endsWith("/auth/refresh") && request.method() === "POST",
+    ),
+  ]);
   await second.goto("/dashboard");
   await seen;
+  const loggedOut = page.waitForResponse(
+    (response) => response.url().endsWith("/auth/logout") && response.request().method() === "POST",
+  );
   await page.getByRole("button", { name: "Log out", exact: true }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Log out", exact: true }).click();
-  await expect
-    .poll(() =>
-      page.evaluate(async () =>
-        (await navigator.locks.query()).pending?.some((lock) => lock.name === "tally-auth-cookie"),
-      ),
-    )
-    .toBe(true);
+  await expect(page).toHaveURL(/\/login/);
   release();
+  expect((await loggedOut).status()).toBe(200);
+  await refreshSettled;
   await expect(page).toHaveURL(/\/login/);
   await expect(second).toHaveURL(/\/login/);
   expect((await context.cookies()).some((cookie) => cookie.name === "tally_rt")).toBe(false);
+  await context.unroute("**/auth/refresh");
+  await second.reload();
+  await expect(second).toHaveURL(/\/login/);
 });

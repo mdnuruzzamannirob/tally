@@ -42,6 +42,68 @@ const unauthorized = (code: string): ApiFailure => ({
 afterEach(() => server.resetHandlers());
 
 describe("base API authentication", () => {
+  it("does not overwrite B with a refresh response started by A", async () => {
+    const store = makeStore();
+    const other = { ...user, id: "account-b", email: "b@example.test" };
+    let release!: () => void;
+    let started!: () => void;
+    const pending = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const seen = new Promise<void>((resolve) => {
+      started = resolve;
+    });
+    server.use(
+      http.get("*/auth/me", () =>
+        HttpResponse.json(unauthorized("TOKEN_EXPIRED"), { status: 401 }),
+      ),
+      http.post("*/auth/refresh", async () => {
+        started();
+        await pending;
+        return HttpResponse.json(success({ accessToken: "late-a-token" }));
+      }),
+    );
+    store.dispatch(setSession({ accessToken: "expired-a", user }));
+    const request = store.dispatch(authApi.endpoints.currentUser.initiate());
+    await seen;
+    store.dispatch(setSession({ accessToken: "b", user: other }));
+    release();
+    await request;
+    expect(store.getState().auth).toMatchObject({ accessToken: "b", user: other });
+    request.unsubscribe();
+  });
+
+  it("clears cached queries when refresh fails, without starting a bootstrap loop", async () => {
+    const store = makeStore();
+    let refreshes = 0;
+    server.use(
+      http.get("*/auth/connected-accounts", () =>
+        HttpResponse.json(success({ providers: [], hasPassword: true })),
+      ),
+      http.get("*/auth/me", () =>
+        HttpResponse.json(unauthorized("TOKEN_EXPIRED"), { status: 401 }),
+      ),
+      http.post("*/auth/refresh", () => {
+        refreshes++;
+        return HttpResponse.json(unauthorized("UNAUTHORIZED"), { status: 401 });
+      }),
+    );
+    store.dispatch(setSession({ accessToken: "expired-a", user }));
+    const accounts = store.dispatch(authApi.endpoints.connectedAccounts.initiate());
+    await accounts.unwrap();
+    const request = store.dispatch(authApi.endpoints.currentUser.initiate());
+    await request;
+    expect(store.getState().auth).toMatchObject({
+      user: null,
+      accessToken: null,
+      initialized: true,
+    });
+    expect(authApi.endpoints.connectedAccounts.select()(store.getState()).data).toBeUndefined();
+    expect(refreshes).toBe(1);
+    accounts.unsubscribe();
+    request.unsubscribe();
+  });
+
   it("does not restore credentials when logout starts during refresh", async () => {
     const store = makeStore();
     let release!: () => void;
