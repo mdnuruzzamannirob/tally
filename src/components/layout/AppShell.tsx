@@ -24,6 +24,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { InstallPrompt } from "./InstallPrompt";
 import { OfflineBanner } from "./OfflineBanner";
+import { DemoNotice } from "@/features/demo/DemoControls";
 const navigation = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/applications", label: "Applications", icon: BriefcaseBusiness },
@@ -95,6 +96,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
       <div className="fixed inset-x-0 top-0 z-50 space-y-0 bg-background" ref={noticeRef}>
         <OfflineBanner />
+        <DemoNotice />
         <InstallPrompt />
       </div>
       <div className="min-h-dvh bg-background" style={{ paddingTop: noticeHeight }}>

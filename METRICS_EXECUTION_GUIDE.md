@@ -206,3 +206,26 @@ Current local results are in Section 11 of the [metrics inventory](PROJECT_METRI
   optimization percentage.
 - Runtime-image size experiments use uncompressed Docker image sizes. Their
   percentages describe packaging changes, not request latency or registry bytes.
+
+## Recruiter demo verification
+
+Section 12 of the [metrics inventory](PROJECT_METRICS_INVENTORY.md) records Phase E.
+The [demo operations guide](../tally_api/docs/demo.md) describes the isolated
+profile and the retained runner's `--demo` option. The normal API/unit suites run
+with demo mode off; the compiled live API then starts with demo mode enabled.
+The frontend is built with the demo flag and the chosen temporary API origin.
+This exercises a production frontend build against a real disposable database;
+the local HTTP API uses the test cookie profile, not public HTTPS settings.
+
+[The demo browser suite](tests/demo/demo.spec.ts) checks two visitor contexts,
+ownership failures, blocked account actions, CSRF requirements, reset isolation,
+desktop/mobile dashboard accessibility and a real JSON download. Its recording
+includes deliberate reading pauses. The WebVTT cue times are measured during that
+same recording. [API lifecycle tests](../tally_api/tests/integration/demo/demo.database.test.ts)
+cover expiry, scoped cleanup, concurrent capacity and delivery isolation.
+
+The fallback player's media, captions and desktop/mobile layout are separately
+checked by [its verification script](../artifacts/phase-e-2026-11-28/verify-showcase.mjs).
+Public URL probes are timestamped observations; a 503 proves a failed health
+check, not its root cause or a measured cold-start duration. Deployment browser
+acceptance must be repeated after backend recovery and publishing the demo.

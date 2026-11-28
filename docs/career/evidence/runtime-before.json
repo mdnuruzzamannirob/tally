@@ -1,0 +1,6 @@
+{
+  "image": "tally-tally_api:phase-d-ea731fa4-runtime",
+  "id": "sha256:570544fec71106b46690ce0cf02286d9f5ee3d2131da1a403cc83dad10c2dce2",
+  "size_bytes": 784002327,
+  "dev_tool_probe": "/app/node_modules/.pnpm/vitest@4.1.12_@types+node@24.13.3_@vitest+coverage-v8@4.1.12_vite@7.3.8_@types+node@24.13.3_jiti@2.7.0_tsx@4.23.11_/node_modules/vitest/package.json"
+}

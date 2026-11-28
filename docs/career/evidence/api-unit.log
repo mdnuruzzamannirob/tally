@@ -1,0 +1,42 @@
+
+> @tally/api@0.1.0 test:unit /home/mdnuruzzaman/Projects/tally/tally_api
+> vitest run tests/unit tests/integration/health/app.test.ts
+
+
+ RUN  v4.1.12 /home/mdnuruzzaman/Projects/tally/tally_api
+
+{"level":50,"time":1795870470768,"pid":501483,"hostname":"md-nuruzzaman-work-pc","event":"email_delivery_failed","provider":"gmail","status":400,"errorName":"Error","msg":"Email delivery failed"}
+{"level":50,"time":1795870470839,"pid":501455,"hostname":"md-nuruzzaman-work-pc","event":"email_delivery_failed","provider":"smtp","errorName":"Error","msg":"Email delivery failed"}
+{"level":40,"time":1795870471095,"pid":501430,"hostname":"md-nuruzzaman-work-pc","statusCode":401,"code":"INVALID_CREDENTIALS","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1893456000000,"pid":501545,"hostname":"md-nuruzzaman-work-pc","event":"notification_delivery_retry","notificationId":"notification-1","attempts":2,"failed":false,"msg":"Notification email delivery failed"}
+{"level":40,"time":1795870471108,"pid":501430,"hostname":"md-nuruzzaman-work-pc","statusCode":401,"code":"INVALID_CREDENTIALS","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870471112,"pid":501430,"hostname":"md-nuruzzaman-work-pc","statusCode":401,"code":"INVALID_CREDENTIALS","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870471110,"pid":501545,"hostname":"md-nuruzzaman-work-pc","event":"notification_delivery_retry","notificationId":"notification-1","attempts":1,"failed":false,"msg":"Notification email delivery failed"}
+{"level":40,"time":1795870471111,"pid":501545,"hostname":"md-nuruzzaman-work-pc","event":"notification_delivery_retry","notificationId":"notification-1","attempts":5,"failed":true,"msg":"Notification email delivery failed"}
+{"level":40,"time":1795870471117,"pid":501430,"hostname":"md-nuruzzaman-work-pc","statusCode":401,"code":"INVALID_CREDENTIALS","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870471121,"pid":501430,"hostname":"md-nuruzzaman-work-pc","statusCode":401,"code":"INVALID_CREDENTIALS","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870471124,"pid":501430,"hostname":"md-nuruzzaman-work-pc","statusCode":401,"code":"INVALID_CREDENTIALS","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870471127,"pid":501430,"hostname":"md-nuruzzaman-work-pc","statusCode":401,"code":"INVALID_CREDENTIALS","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870471129,"pid":501430,"hostname":"md-nuruzzaman-work-pc","statusCode":401,"code":"INVALID_CREDENTIALS","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870471132,"pid":501430,"hostname":"md-nuruzzaman-work-pc","statusCode":401,"code":"INVALID_CREDENTIALS","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870471135,"pid":501430,"hostname":"md-nuruzzaman-work-pc","statusCode":401,"code":"INVALID_CREDENTIALS","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870471138,"pid":501430,"hostname":"md-nuruzzaman-work-pc","statusCode":429,"code":"RATE_LIMITED","errorName":"ApiError","msg":"Request failed"}
+{"level":50,"time":1795870471184,"pid":501534,"hostname":"md-nuruzzaman-work-pc","event":"email_delivery_failed","provider":"brevo","status":401,"providerCode":"unauthorized","errorName":"Error","msg":"Email delivery failed"}
+{"level":40,"time":1795870471186,"pid":501430,"hostname":"md-nuruzzaman-work-pc","statusCode":429,"code":"RATE_LIMITED","errorName":"ApiError","msg":"Request failed"}
+{"level":50,"time":1795870471186,"pid":501534,"hostname":"md-nuruzzaman-work-pc","event":"email_delivery_failed","provider":"brevo","status":201,"providerCode":"invalid_receipt","errorName":"Error","msg":"Email delivery failed"}
+{"level":50,"time":1795870471463,"pid":501436,"hostname":"md-nuruzzaman-work-pc","requestId":"add3cf53-9808-4326-ad21-bba1fd6103d2","statusCode":503,"code":"SERVICE_UNAVAILABLE","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870471467,"pid":501424,"hostname":"md-nuruzzaman-work-pc","statusCode":401,"code":"UNAUTHORIZED","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870471470,"pid":501436,"hostname":"md-nuruzzaman-work-pc","requestId":"6d8448e6-42a3-4ebc-aedf-3c53d41b4b2a","statusCode":404,"code":"NOT_FOUND","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870471472,"pid":501424,"hostname":"md-nuruzzaman-work-pc","statusCode":403,"code":"EMAIL_NOT_VERIFIED","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870471476,"pid":501424,"hostname":"md-nuruzzaman-work-pc","statusCode":403,"code":"FORBIDDEN","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870471513,"pid":501436,"hostname":"md-nuruzzaman-work-pc","requestId":"8441d673-7fb6-44c9-9cac-72527540421a","statusCode":400,"code":"BAD_REQUEST","errorName":"SyntaxError","msg":"Request failed"}
+{"level":50,"time":1795870471746,"pid":501423,"hostname":"md-nuruzzaman-work-pc","event":"email_delivery_failed","provider":"resend","errorName":"Error","msg":"Email delivery failed"}
+{"level":50,"time":1795870471035,"pid":501422,"hostname":"md-nuruzzaman-work-pc","event":"email_delivery_failed","provider":"resend","status":200,"providerCode":"invalid_receipt","errorName":"Error","msg":"Email delivery failed"}
+{"level":50,"time":1795870471789,"pid":501422,"hostname":"md-nuruzzaman-work-pc","event":"email_delivery_failed","provider":"resend","status":403,"providerCode":"validation_error","errorName":"Error","msg":"Email delivery failed"}
+{"level":50,"time":1795870471789,"pid":501422,"hostname":"md-nuruzzaman-work-pc","event":"email_delivery_failed","provider":"sendgrid","errorName":"TypeError","msg":"Email delivery failed"}
+
+ Test Files  21 passed (21)
+      Tests  95 passed (95)
+   Start at  18:54:30
+   Duration  1.52s (transform 1.65s, setup 511ms, import 4.47s, tests 3.15s, environment 2ms)
+

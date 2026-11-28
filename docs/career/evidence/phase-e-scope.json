@@ -1,0 +1,458 @@
+{
+  "captured_utc": "2026-11-28T17:12:15.792669+00:00",
+  "repositories": {
+    "tally_api": {
+      "head": "e956ccb8e571cb9650b1d1c3229c44e293f899e4",
+      "scope": "uncommitted working tree including existing staged changes",
+      "changed_source_sha256": {
+        ".env.demo.example": "3e15bc67b4633627712816cd4eac0c4d6867a859faf903d9fb9c000294c8d374",
+        ".gitignore": "4b393083fa0598dcf7cce6562417ce99a7d3bc2a83c65a0745ce8c27b726b87b",
+        "Dockerfile": "47c0a35b580134ae5c73d7e6b4751d59c8698e774afd7c4a598f4831a41f8e53",
+        "contracts/README.md": "a293e0fbaf92de451c0b7eeb48727ca7ae8a78486c31ac97dacb2e97a73994b7",
+        "contracts/openapi.json": "0a25ef58695cae357a0c58bdf03e64da968e2e84e6d841a58e0fd109708c170e",
+        "contracts/tally.postman.json": "d913a3dc1acaf0f6d1fdda3263ef10a6ace27a3d410376b227a2a414ce495773",
+        "docs/README.md": "0073d3d0a3fb9a48294e40aebbbdfa5aec7149ece32d5b6fe942201aebb355d9",
+        "docs/database-spec.md": "bc55cd487dae329ca51797f30ade1659285fcbce0d20b3b9a445fbcb5fd59fa8",
+        "docs/demo.md": "525eb5d22af3fc7046e4e5f63b8cf6ff1329d011e191e6745ac88e254ef92adc",
+        "docs/deployment.md": "8de0522f3b7f8f83f17f1b46f4723ac597ba089b8d9cb87dadf2d17b5d9228ee",
+        "docs/email-notifications.md": "4845585c97bc5fcf6a89fcddd340b2e091b38babb316fae0ae6fb6d214045ec3",
+        "docs/recovery.md": "079f0e027ed028718a44d223f5bfed672dd52c957475033ccf6e54898fc253da",
+        "prisma/seed.ts": "3a94d4dfda11ebc2bbe90fcce0e176953f76748589bee306e9f40a4432d0595f",
+        "scripts/check-environment.ts": "f5bc77c45692e6480b47cc5927aa66bcef703c1716103dde48e56af6bb4f28e9",
+        "scripts/generate-contracts.ts": "731ebbea077c2a9b0706f4ed54e03e351d82237bd8566eb8ae9bb5c825b47139",
+        "scripts/measure-local.ts": "454fe6f66c317554a4a2afc0ff98026580e6bfece5285905c429a49a702c933a",
+        "scripts/openapi-routes.ts": "0114264fcafd4e3607edd508e1660dab312c08e9abece5723e28a8211a625d78",
+        "src/app.ts": "59389d5a04be6381db630325ace5d8d734dcab1b4293dd56d867b5ce89a5c195",
+        "src/core/config/env.schema.ts": "360b49674ee54b0cb6095faa959f0ebe4078008f0dbe20986dd76bb895b33080",
+        "src/email/email.service.ts": "1464df39698fa969d9ce83a9a1067e0f88b542c5459417c599b8500fb1fbf7db",
+        "src/modules/demo/demo.fixture.ts": "4e48a62417f019d88965bdcf69c665c8ba687ddd56f009de20ba329dd499fc3c",
+        "src/modules/demo/demo.repository.ts": "f747769b919b69cf3da5923c8d522b1bfa38c7c582b24e94301f2e7e954bb0cd",
+        "src/modules/demo/demo.routes.ts": "e3a55f44d1965da23ea50556ab9cfad1f67a0728d7321ea430400d99dabc169c",
+        "src/routes/index.ts": "8cbc6b8626528ac0558d7bc34f6c668edc8b33645b0ba0734defeaf69583f91b",
+        "tests/integration/demo/demo.database.test.ts": "5153eed2a76940262c637a5a209ff0941affb56cf1c42737d5cc934661f1d362",
+        "tests/integration/export-import/import-json.database.test.ts": "fc097e1fb9e7166e33ffe8e9dc236cf166866895e9db1ef56ef4aaa921fec75c",
+        "tests/integration/notifications/reminder-lifecycle.database.test.ts": "a3738c0575ccc68ee5d79ff9f617d9e2d004a8326eec9da938d2ae3fa253790a",
+        "tests/unit/core/env.test.ts": "89ea60c77ced5c70582f9f7950fe0c82a9511ed3f79e36f41650cbaad4aec1ac",
+        "tests/unit/core/log-redaction.test.ts": "e56e650a484f57162d1474e9f3cc59d0eb55df3157056618aabfcb3366416251",
+        "tests/unit/notifications/notifications.test.ts": "337a1ac72d2f93bcc9d0fdf0d0ba5dc84e779ccc0e04dc98cec23f3e6f07b8c3"
+      }
+    },
+    "tally_web": {
+      "head": "195967bb91319f3c7d03ee262e7e4d826b461989",
+      "scope": "uncommitted working tree including existing staged changes",
+      "changed_source_sha256": {
+        ".dockerignore": "849509f0c145cd05649d38ebe25662ba54d6960c39d666a04cefd7212b24defa",
+        ".env.demo.example": "15304204bf72120a7cbf7c2e9ef18472c8c4f07de2ef5a53fb203c714f0e1e6a",
+        ".github/workflows/ci.yml": "2bbe3ec89e84a212636d71c354dd0a45f4b2c740458d86cfb5c4d34808985c99",
+        ".gitignore": "3636e0e00aeee7450ab4ae9078aca199a2a1fd368a725eb77f23fea9702e1fa1",
+        "Dockerfile": "b8324b06b700795508abc3e8becf3c750071c900c4613b84daa405fb0c0e2dee",
+        "METRICS_EXECUTION_GUIDE.md": "0ab5135972986d371d07f121ef438fcba35ffff94a5473d63c22e1fd630038df",
+        "PROJECT_METRICS_INVENTORY.md": "2a8eb415293ccaf0808abb21991d87d0734cfe988dcd5328fb56a3f210428a86",
+        "contracts/openapi.json": "0a25ef58695cae357a0c58bdf03e64da968e2e84e6d841a58e0fd109708c170e",
+        "contracts/openapi.lock.json": "7e97e7092a12abd8362f185b71aac1c127eaa259f248154829957d8171fd333a",
+        "docker-compose.deploy.yml": "64dea4ae3d14d18a5ae49a102dd5d3e4a63ba3a40e93ee0fb153ade8462f37a0",
+        "docs/demo-walkthrough.md": "fd421d3b53367eb198c182aff806287bc881758ca566749cde4a7cf7e8c02065",
+        "docs/deployment.md": "1f4abdc983e19df59aed33b04ba15e58759d1941d087f3dae4b650f0cb06e4ce",
+        "playwright.demo.config.ts": "292cf7abe17a0751299487d41fbfde8e70f969fdc7981e625aa5e3ea7761b974",
+        "scripts/measure-production.mjs": "5c694d2dd94511b0045b19e74fd7e0b597b1cfb3b2feb19f9b6e5d10f52ab917",
+        "src/app/globals.css": "9cf31fb82daeb472f094f2e716b5fa1e9491a1980a3b3219415057f39944c671",
+        "src/components/app-ui/app-search-dialog.tsx": "ecf5702229b77c3dc6aed9e3080d881903cebca4c655e35ca57b1396c0a731ff",
+        "src/components/layout/AppShell.tsx": "30f10f34763660093185e100e7670fb52ffc9a9efe208066c814f403210f715b",
+        "src/features/applications/ApplicationWorkspace.tsx": "a83ff54eb09ed4827656b38890891954e9e051e4520f230c8a1f596a9f3dc4cb",
+        "src/features/auth/AuthForms.tsx": "f70d060fb6d0dd9df6d0ea69248724b4d643c5730968175cc53802572724751e",
+        "src/features/dashboard/DashboardScreen.tsx": "2d990645add3b3b0e4f354dbaeda19334b7da48a6af0b67a1ebfb34aca29a8cf",
+        "src/features/demo/DemoControls.tsx": "d591e6464d497bffc7be7a5f0d3c37cd6fc7bfbd37099a5d8f7af017e7886236",
+        "src/features/settings/SettingsUI.tsx": "6eda42151e1a5e1587130cc67512913e3439e4aa38472a08299cc6d3a25d3c13",
+        "src/lib/env.ts": "73f74865b0df34f27ccb277e725650c1c04c716763202f5bc104f65bcde73ae3",
+        "src/store/api/auth.api.ts": "73b1ec9f85197116b6da5212fd128e34b47806c46d3ee1d856ac6083c17d3942",
+        "tests/demo/demo.spec.ts": "c67decb981da19f4662c3190ab12364c8bedad42df71e00f7f3e63b36ca31766",
+        "tests/integration-browser/full-stack-flow.spec.ts": "64188de8e67a5753b4ca3912231a1dd72f2e6368cbfc4f6941b6dab792f2bedb",
+        "tests/integration-browser/showcase-controls.spec.ts": "4d8ce1df0497cc6829b8c0e0d4cd0a6e2e36a766c4edd989dc8cc35d0b6c4577",
+        "vitest.config.ts": "f25237ba955b4e449e2e38408bbe63047a2382e3e7522dcac605c8aa883d3023"
+      }
+    }
+  },
+  "plan_sha256": "78d6b78a071b266a651a591c024a1dce46605d56fa40f68d7e704fdd54119692",
+  "latest_checks": {
+    "api-schema": {
+      "check": "api-schema",
+      "repository": "tally_api",
+      "command": [
+        "pnpm",
+        "db:validate"
+      ],
+      "started_utc": "2026-11-28T12:54:26.441605+00:00",
+      "seconds": 1.14,
+      "exit_code": 0,
+      "log": "api-schema.log",
+      "manifest": "api-final/results.json"
+    },
+    "api-generation": {
+      "check": "api-generation",
+      "repository": "tally_api",
+      "command": [
+        "pnpm",
+        "db:generate"
+      ],
+      "started_utc": "2026-11-28T12:54:27.585498+00:00",
+      "seconds": 1.12,
+      "exit_code": 0,
+      "log": "api-generation.log",
+      "manifest": "api-final/results.json"
+    },
+    "api-migrations": {
+      "check": "api-migrations",
+      "repository": "tally_api",
+      "command": [
+        "pnpm",
+        "db:deploy"
+      ],
+      "started_utc": "2026-11-28T12:54:28.708992+00:00",
+      "seconds": 1.06,
+      "exit_code": 0,
+      "log": "api-migrations.log",
+      "manifest": "api-final/results.json"
+    },
+    "api-unit": {
+      "check": "api-unit",
+      "repository": "tally_api",
+      "command": [
+        "pnpm",
+        "test:unit"
+      ],
+      "started_utc": "2026-11-28T12:54:29.769048+00:00",
+      "seconds": 2.05,
+      "exit_code": 0,
+      "log": "api-unit.log",
+      "manifest": "api-final/results.json"
+    },
+    "web-lint": {
+      "check": "web-lint",
+      "repository": "tally_web",
+      "command": [
+        "pnpm",
+        "lint"
+      ],
+      "started_utc": "2026-11-28T12:48:56.759572+00:00",
+      "seconds": 5.5,
+      "exit_code": 0,
+      "log": "web-lint.log",
+      "manifest": "results.json"
+    },
+    "web-unit": {
+      "check": "web-unit",
+      "repository": "tally_web",
+      "command": [
+        "pnpm",
+        "test"
+      ],
+      "started_utc": "2026-11-28T12:49:02.263899+00:00",
+      "seconds": 7.89,
+      "exit_code": 0,
+      "log": "web-unit.log",
+      "manifest": "results.json"
+    },
+    "web-contract": {
+      "check": "web-contract",
+      "repository": "tally_web",
+      "command": [
+        "pnpm",
+        "contract:check"
+      ],
+      "started_utc": "2026-11-28T12:49:10.157794+00:00",
+      "seconds": 0.32,
+      "exit_code": 0,
+      "log": "web-contract.log",
+      "manifest": "results.json"
+    },
+    "api-integration": {
+      "check": "api-integration",
+      "repository": "tally_api",
+      "command": [
+        "pnpm",
+        "test:integration"
+      ],
+      "started_utc": "2026-11-28T12:54:31.823033+00:00",
+      "seconds": 18.93,
+      "exit_code": 0,
+      "log": "api-integration.log",
+      "manifest": "api-final/results.json"
+    },
+    "api-lint": {
+      "check": "api-lint",
+      "repository": "tally_api",
+      "command": [
+        "pnpm",
+        "lint"
+      ],
+      "started_utc": "2026-11-28T12:54:50.753903+00:00",
+      "seconds": 1.82,
+      "exit_code": 0,
+      "log": "api-lint.log",
+      "manifest": "api-final/results.json"
+    },
+    "api-typecheck": {
+      "check": "api-typecheck",
+      "repository": "tally_api",
+      "command": [
+        "pnpm",
+        "typecheck"
+      ],
+      "started_utc": "2026-11-28T12:54:52.571177+00:00",
+      "seconds": 2.86,
+      "exit_code": 0,
+      "log": "api-typecheck.log",
+      "manifest": "api-final/results.json"
+    },
+    "api-contracts": {
+      "check": "api-contracts",
+      "repository": "tally_api",
+      "command": [
+        "pnpm",
+        "contracts:validate"
+      ],
+      "started_utc": "2026-11-28T12:54:55.430088+00:00",
+      "seconds": 1.2,
+      "exit_code": 0,
+      "log": "api-contracts.log",
+      "manifest": "api-final/results.json"
+    },
+    "api-format": {
+      "check": "api-format",
+      "repository": "tally_api",
+      "command": [
+        "pnpm",
+        "format"
+      ],
+      "started_utc": "2026-11-28T12:54:56.626595+00:00",
+      "seconds": 2.61,
+      "exit_code": 0,
+      "log": "api-format.log",
+      "manifest": "api-final/results.json"
+    },
+    "web-build": {
+      "check": "web-build",
+      "repository": "tally_web",
+      "command": [
+        "pnpm",
+        "build"
+      ],
+      "started_utc": "2026-11-28T12:55:20.064817+00:00",
+      "seconds": 22.3,
+      "exit_code": 0,
+      "log": "web-build.log",
+      "manifest": "results.json"
+    },
+    "api-build": {
+      "check": "api-build",
+      "repository": "tally_api",
+      "command": [
+        "pnpm",
+        "build"
+      ],
+      "started_utc": "2026-11-28T12:54:59.238614+00:00",
+      "seconds": 2.6,
+      "exit_code": 0,
+      "log": "api-build.log",
+      "manifest": "api-final/results.json"
+    },
+    "web-typecheck": {
+      "check": "web-typecheck",
+      "repository": "tally_web",
+      "command": [
+        "pnpm",
+        "typecheck"
+      ],
+      "started_utc": "2026-11-28T12:49:33.283894+00:00",
+      "seconds": 5.65,
+      "exit_code": 0,
+      "log": "web-typecheck.log",
+      "manifest": "results.json"
+    },
+    "web-format": {
+      "check": "web-format",
+      "repository": "tally_web",
+      "command": [
+        "pnpm",
+        "format:check"
+      ],
+      "started_utc": "2026-11-28T12:49:38.929799+00:00",
+      "seconds": 2.9,
+      "exit_code": 0,
+      "log": "web-format.log",
+      "manifest": "results.json"
+    },
+    "live-seed": {
+      "check": "live-seed",
+      "repository": "tally_api",
+      "command": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "--input-type=module",
+        "-e",
+        "import { prisma } from './src/core/database/prisma.ts';\nimport { hashPassword } from './src/core/security/password.ts';\nawait prisma.user.create({data:{email:'phase-b@example.test',name:'Phase B',emailVerified:true,emailVerifiedAt:new Date(),passwordHash:await hashPassword('Phase-B-test-password-123!')}});\nawait prisma.$disconnect();"
+      ],
+      "started_utc": "2026-11-28T12:55:42.367407+00:00",
+      "seconds": 0.99,
+      "exit_code": 0,
+      "log": "live-seed.log",
+      "manifest": "results.json"
+    },
+    "live-browser": {
+      "check": "live-browser",
+      "repository": "tally_web",
+      "command": [
+        "pnpm",
+        "exec",
+        "playwright",
+        "test",
+        "--config",
+        "playwright.demo.config.ts"
+      ],
+      "started_utc": "2026-11-28T12:55:43.982906+00:00",
+      "seconds": 40.26,
+      "exit_code": 0,
+      "log": "live-browser.log",
+      "manifest": "results.json"
+    },
+    "live-session-state": {
+      "check": "live-session-state",
+      "repository": "tally_api",
+      "command": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "--input-type=module",
+        "-e",
+        "import { prisma } from './src/core/database/prisma.ts';\nconsole.log(JSON.stringify({activeSessions:await prisma.refreshToken.count({where:{revokedAt:null}})}));\nawait prisma.$disconnect();"
+      ],
+      "started_utc": "2026-11-28T12:56:24.239499+00:00",
+      "seconds": 0.79,
+      "exit_code": 0,
+      "log": "live-session-state.log",
+      "manifest": "results.json"
+    }
+  },
+  "normal_browser_regression": [
+    {
+      "check": "api-migrations",
+      "repository": "tally_api",
+      "command": [
+        "pnpm",
+        "db:deploy"
+      ],
+      "started_utc": "2026-11-28T12:49:59.202208+00:00",
+      "seconds": 1.23,
+      "exit_code": 0,
+      "log": "api-migrations.log"
+    },
+    {
+      "check": "live-seed",
+      "repository": "tally_api",
+      "command": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "--input-type=module",
+        "-e",
+        "import { prisma } from './src/core/database/prisma.ts';\nimport { hashPassword } from './src/core/security/password.ts';\nawait prisma.user.create({data:{email:'phase-b@example.test',name:'Phase B',emailVerified:true,emailVerifiedAt:new Date(),passwordHash:await hashPassword('Phase-B-test-password-123!')}});\nawait prisma.$disconnect();"
+      ],
+      "started_utc": "2026-11-28T12:50:00.433661+00:00",
+      "seconds": 1.0,
+      "exit_code": 0,
+      "log": "live-seed.log"
+    },
+    {
+      "check": "live-smoke",
+      "repository": "tally_api",
+      "command": [
+        "pnpm",
+        "test:smoke"
+      ],
+      "started_utc": "2026-11-28T12:50:02.044896+00:00",
+      "seconds": 0.45,
+      "exit_code": 0,
+      "log": "live-smoke.log"
+    },
+    {
+      "check": "live-browser",
+      "repository": "tally_web",
+      "command": [
+        "pnpm",
+        "exec",
+        "playwright",
+        "test",
+        "--config",
+        "playwright.phase-b.config.ts"
+      ],
+      "started_utc": "2026-11-28T12:50:02.495863+00:00",
+      "seconds": 44.15,
+      "exit_code": 0,
+      "log": "live-browser.log"
+    },
+    {
+      "check": "public-browser",
+      "repository": "tally_web",
+      "command": [
+        "pnpm",
+        "exec",
+        "playwright",
+        "test",
+        "--config",
+        "playwright.config.ts"
+      ],
+      "started_utc": "2026-11-28T12:50:46.646661+00:00",
+      "seconds": 32.78,
+      "exit_code": 0,
+      "log": "public-browser.log"
+    },
+    {
+      "check": "live-session-state",
+      "repository": "tally_api",
+      "command": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "--input-type=module",
+        "-e",
+        "import { prisma } from './src/core/database/prisma.ts';\nconsole.log(JSON.stringify({activeSessions:await prisma.refreshToken.count({where:{revokedAt:null}})}));\nawait prisma.$disconnect();"
+      ],
+      "started_utc": "2026-11-28T12:51:19.424870+00:00",
+      "seconds": 0.96,
+      "exit_code": 0,
+      "log": "live-session-state.log"
+    }
+  ],
+  "media": {
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 1000,
+        "violations": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "violations": []
+      }
+    ],
+    "media": {
+      "duration": 38.4,
+      "captions": 6
+    }
+  },
+  "showcase_sha256": {
+    "showcase-1440.png": "ed4db0cd4a4ee8e71422cbb4877651b98c646df939633853849da7cc78c8c076",
+    "01-demo-entry.png": "0d857f44fba3dc291cfe9e2b1e24d4b8d509e6bcc02360f49ab632be6d2cc516",
+    "03-application-notes.png": "22cabcc1748f3fdc077f1e2ec6c1bd5ed41eecce9f7f225074dd5a5682eea07d",
+    "04-interviews.png": "84667d475bf0e138b194542a8231415029fae664c17fe3e3a1d549eef5bd7ff3",
+    "05-export.png": "693599c8eb00094cc7de5738bc59b90b44866420c3d2c51d0c4bced554e82352",
+    "02-dashboard-desktop.png": "b14f848bf032b7a8fbd7f93322819521337910d388dd898e7f4265a7f6552968",
+    "walkthrough.vtt": "fa4f7180cb0ea2896f13e571e25e6225f701f06e61b796f3924a9cadc2ca0b0a",
+    "06-dashboard-mobile.png": "9a6bccb038b2f04b2c0289505702e3a1ae3df754d574d9776b2ef3f650138e89",
+    "showcase-390.png": "2c054a10428f4f95c5fb2fba6375f4509f92a70a72f0cdebf3928a3d7a2a2289",
+    "showcase.html": "393f331fb793c743c334e8cd2b5e9dfd297b1198db15843ffc04b9b32dd7c0f9",
+    "walkthrough.webm": "d06e863cb2c221edf488a489dedff935a35f6059bb709ec5ee366e872f05c775"
+  }
+}

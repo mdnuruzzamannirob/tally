@@ -1,0 +1,39 @@
+{
+  "frontend_http_status": 200,
+  "frontend_uid": "1001",
+  "frontend_login_shell": true,
+  "api": {
+    "image": "tally-tally_api:phase-d-bec1e901-runtime",
+    "node": "v20.20.2",
+    "runtime_uid": "1000",
+    "health": "ok",
+    "database": "connected",
+    "mode": "production",
+    "request_id_preserved": true,
+    "cors": true,
+    "security_headers": true,
+    "domain_create_and_read": true,
+    "external_provider_calls": false,
+    "scope": "Local HTTP smoke with production validation and synthetic provider settings; no real provider delivery/HTTPS rollout"
+  },
+  "images": {
+    "tally_api": {
+      "id": "sha256:354c48d9d421ec181a5f79ce0d0ed158b3b7b832bbfc1944f400ad10347901c2",
+      "size_bytes": 694143672,
+      "development_package_directories": []
+    },
+    "tally_web": {
+      "id": "sha256:92e03236f78417aa41826a328b582342fdc5eef46982de70eb2829229ecd2f6b",
+      "size_bytes": 1062769138,
+      "development_package_directories": []
+    }
+  },
+  "api_size_before_bytes": 784002327,
+  "api_size_after_bytes": 694143672,
+  "api_size_reduction_percent": 11.46152911865018,
+  "frontend_size_before_bytes": 1630617885,
+  "frontend_size_after_bytes": 1062769138,
+  "frontend_size_reduction_percent": 34.8241456336044,
+  "webpack_cache_absent": true,
+  "scope": "Uncompressed Docker image sizes on the same Node-20 base; runtime dependency packaging change, not application throughput improvement"
+}

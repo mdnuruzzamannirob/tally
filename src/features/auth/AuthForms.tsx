@@ -23,6 +23,7 @@ import { setSession } from "@/store/slices/auth.slice";
 
 import { EmailInput, PasswordInput, PasswordStrength, SocialButtons } from "./AuthControls";
 import { AuthCard, AuthDivider, AuthFooter, AuthHeader, AuthLayout } from "./AuthLayout";
+import { DemoEntry } from "@/features/demo/DemoControls";
 
 const emailSchema = z.string().trim().email("Enter a valid email address.");
 const passwordSchema = z
@@ -53,6 +54,10 @@ function SocialLogin() {
 }
 
 export function LoginForm() {
+  return webEnv.NEXT_PUBLIC_DEMO_MODE === "true" ? <DemoEntry /> : <PasswordLoginForm />;
+}
+
+function PasswordLoginForm() {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const [login, { isLoading }] = useLoginMutation();

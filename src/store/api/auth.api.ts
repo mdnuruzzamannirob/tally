@@ -8,6 +8,36 @@ type MessageResponse = Record<string, never>;
 
 export const authApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
+    demo: build.mutation<AuthSession, void>({
+      query: () => ({
+        url: "/auth/demo",
+        method: "POST",
+        headers: { "X-Requested-With": "XMLHttpRequest" },
+      }),
+      transformResponse: (response: ApiEnvelope<AuthSession>) => {
+        if (!response.success) throw new Error(response.message);
+        return response.data;
+      },
+    }),
+    resetDemo: build.mutation<void, void>({
+      query: () => ({
+        url: "/auth/demo/reset",
+        method: "POST",
+        headers: { "X-Requested-With": "XMLHttpRequest" },
+      }),
+      invalidatesTags: [
+        "Application",
+        "Applications",
+        "Dashboard",
+        "Interview",
+        "Interviews",
+        "Note",
+        "Notes",
+        "Tag",
+        "Tags",
+        "StatusHistory",
+      ],
+    }),
     login: build.mutation<AuthSession, { email: string; password: string }>({
       query: (body) => ({ url: "/auth/login", method: "POST", body }),
       transformResponse: (response: ApiEnvelope<AuthSession>) => {
@@ -125,6 +155,8 @@ export const authApi = baseApi.injectEndpoints({
 });
 
 export const {
+  useDemoMutation,
+  useResetDemoMutation,
   useCurrentUserQuery,
   useLazyCurrentUserQuery,
   useLoginMutation,

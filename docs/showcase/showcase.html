@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tally — Demo walkthrough</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, sans-serif;
+        color: #172033;
+        background: #f6f8fb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 1120px;
+        margin: auto;
+        padding: 40px 20px 64px;
+      }
+      h1 {
+        font-size: clamp(1.8rem, 4vw, 2.7rem);
+        margin: 8px 0 16px;
+        letter-spacing: -0.03em;
+      }
+      h2 {
+        margin: 32px 0 12px;
+        font-size: 1.35rem;
+      }
+      p,
+      li {
+        line-height: 1.65;
+      }
+      .intro {
+        max-width: 76ch;
+        color: #475569;
+      }
+      .label {
+        font-size: 0.8rem;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: #475569;
+      }
+      .notice {
+        border-left: 4px solid #6255df;
+        padding: 12px 16px;
+        background: #eeebff;
+        line-height: 1.6;
+      }
+      a {
+        color: #4338a2;
+        text-underline-offset: 3px;
+      }
+      a:focus-visible {
+        outline: 3px solid #4338a2;
+        outline-offset: 4px;
+      }
+      video {
+        width: 100%;
+        display: block;
+        background: #172033;
+        border-radius: 10px;
+      }
+      video::cue {
+        font-size: 16px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+      figure {
+        margin: 0;
+        padding: 12px;
+        background: white;
+        border: 1px solid #d9e1eb;
+        border-radius: 10px;
+      }
+      figure img {
+        width: 100%;
+        height: 340px;
+        object-fit: contain;
+        object-position: top;
+        display: block;
+        background: #f8fafc;
+      }
+      figcaption {
+        padding: 12px 4px 0;
+        line-height: 1.5;
+      }
+      details {
+        padding: 16px 20px;
+        border: 1px solid #d9e1eb;
+        border-radius: 10px;
+        background: white;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      footer {
+        margin-top: 32px;
+        padding-top: 16px;
+        border-top: 1px solid #d9e1eb;
+        color: #475569;
+        font-size: 0.9rem;
+      }
+      @media (max-width: 680px) {
+        main {
+          padding: 24px 16px 40px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        figure img {
+          height: auto;
+          max-height: 520px;
+        }
+        video::cue {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="label">Tally · Full-stack job application tracker</p>
+      <h1>Explore the job search workflow</h1>
+      <p class="intro">
+        Review a pipeline, update an application, prepare for an interview and export the workspace.
+        This recording and the screenshots below come from the running local application with a real
+        PostgreSQL database and fictional sample data.
+      </p>
+      <p class="notice">
+        Local verification recorded on 28 November 2026. Public demo acceptance is pending: the
+        existing API health endpoint returned 503. This page is the offline fallback, not evidence
+        that the public deployment works.
+      </p>
+      <h2>Captioned walkthrough</h2>
+      <video controls preload="metadata" poster="02-dashboard-desktop.png">
+        <source src="walkthrough.webm" type="video/webm" />
+        <track kind="captions" src="walkthrough.vtt" srclang="en" label="English" default />
+        Download the <a href="walkthrough.webm">walkthrough video</a> and
+        <a href="walkthrough.vtt">English captions</a>.
+      </video>
+      <p class="intro">
+        Use the player's captions control. If a browser blocks caption files opened directly from
+        disk, serve this directory through localhost or read the transcript below. No real email or
+        OAuth provider is used in this recording.
+      </p>
+      <details>
+        <summary>Walkthrough transcript</summary>
+        <ol>
+          <li>
+            Try demo creates your own temporary workspace without a shared password. The dashboard
+            summarizes fictional applications, follow-ups and interviews.
+          </li>
+          <li>
+            Open Cedar Atlas, update the status and save an interview preparation note through the
+            API.
+          </li>
+          <li>
+            Inspect the completed phone screen and scheduled technical interview. The people and
+            companies are fictional.
+          </li>
+          <li>
+            Export a full JSON backup from Settings → Data. CSV export and JSON import are available
+            in the same panel.
+          </li>
+          <li>
+            Review the mobile dashboard and bottom navigation. The layout fits the narrow viewport.
+          </li>
+          <li>
+            Confirm Reset sample data to restore your own fixture. Other visitors are unaffected;
+            workspaces expire after 24 hours.
+          </li>
+        </ol>
+      </details>
+      <h2>Screenshot fallback</h2>
+      <div class="grid">
+        <figure>
+          <a href="01-demo-entry.png"
+            ><img
+              src="01-demo-entry.png"
+              alt="Demo entry explaining the sample workspace, expiry and email restrictions"
+              loading="lazy"
+          /></a>
+          <figcaption>1. One-click demo entry, without signup or shared credentials.</figcaption>
+        </figure>
+        <figure>
+          <a href="02-dashboard-desktop.png"
+            ><img
+              src="02-dashboard-desktop.png"
+              alt="Desktop dashboard with application totals, status chart, follow-up and upcoming interview"
+              loading="lazy"
+          /></a>
+          <figcaption>2. A coherent fictional application pipeline.</figcaption>
+        </figure>
+        <figure>
+          <a href="03-application-notes.png"
+            ><img
+              src="03-application-notes.png"
+              alt="Application detail with a saved interview preparation note"
+              loading="lazy"
+          /></a>
+          <figcaption>3. Persisted status and note changes.</figcaption>
+        </figure>
+        <figure>
+          <a href="04-interviews.png"
+            ><img
+              src="04-interviews.png"
+              alt="Application interview panel with completed and scheduled interviews"
+              loading="lazy"
+          /></a>
+          <figcaption>4. Interview preparation and scheduling.</figcaption>
+        </figure>
+        <figure>
+          <a href="05-export.png"
+            ><img
+              src="05-export.png"
+              alt="Settings Data panel offering JSON and CSV export and JSON import"
+              loading="lazy"
+          /></a>
+          <figcaption>5. Portable data through the export/import workflow.</figcaption>
+        </figure>
+        <figure>
+          <a href="06-dashboard-mobile.png"
+            ><img
+              src="06-dashboard-mobile.png"
+              alt="Dashboard at a 390-pixel mobile viewport with bottom navigation"
+              loading="lazy"
+          /></a>
+          <figcaption>6. The same workspace on mobile.</figcaption>
+        </figure>
+      </div>
+      <footer>
+        Implementation and validation scope:
+        <a href="../../PROJECT_METRICS_INVENTORY.md">evidence inventory</a> ·
+        <a href="../demo-walkthrough.md">walkthrough guide</a> ·
+        <a href="https://github.com/mdnuruzzamannirob/tally_api/blob/main/docs/demo.md"
+          >demo setup and recovery</a
+        >. No customer adoption, production uptime or production performance claim is implied.
+      </footer>
+    </main>
+  </body>
+</html>

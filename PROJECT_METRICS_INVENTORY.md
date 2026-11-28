@@ -4,9 +4,9 @@
 
 **Purpose:** record which metrics an AI can accurately derive from this checkout, which measurements require running tools, and which require production telemetry. Counts below are repository snapshots, not claims about production behavior.
 
-Earlier sections retain their original snapshots. The latest engineering
-verification results are in Section 11; older source counts were not rewritten
-to imply that those historical runs measured the current tree.
+Earlier sections retain their original snapshots. Phase D measurements are in
+Section 11, Phase E verification/demo status in Section 12, and Phase F career
+materials in Section 13. Older results were not rewritten to imply new runs.
 
 ## 1. Repository-derived metrics
 
@@ -657,3 +657,190 @@ shared base images and build cache. [Final runtime teardown](../artifacts/phase-
 records cleanup of the separate pruned-image smoke environment.
 
 Still outside this local phase: public HTTPS rollout and real OAuth/email/webhook credentials, hosted GitHub Actions/branch controls, actual user adoption/uptime/field latency, provider-managed backup policy/PITR, human screen-reader review, broader browser-engine/theme testing, and mobile TBT profiling. Phase E prepares the recruiter demo; Phase F writes final career materials from the verified register. No production-readiness, real-user, maximum-capacity or fabricated improvement claim is implied.
+
+## 12. Career readiness Phase E — 28 November 2026
+
+**Status: demo implementation, local verification and fallback assets complete;
+the public demo exit gate remains open.** The current public frontend returned
+200, but the API health endpoint returned 503. No public deployment success or
+root cause is inferred from that observation.
+
+### Implemented visitor experience
+
+- An opt-in demo profile offers **Try demo**, creating a separate fictional user
+  and workspace per visitor. There is no published shared account/password.
+  Normal deployments keep the demo endpoints disabled.
+- The fixture contains eight applications across all seven statuses, including
+  one archived application, two tags, eight notes, one completed phone screen and
+  one future technical interview. Dates are relative to creation, avoiding a
+  permanently stale interview calendar.
+- A persistent notice identifies fictional data, the 24-hour lifetime and account
+  restrictions. A confirmed reset transaction restores only the current visitor's
+  applications, notes, interviews and tags. Profile/security controls are hidden
+  in the demo and email preference changes are disabled in its UI.
+- API restrictions block registration, normal credential login, recovery,
+  verification, OAuth and profile identity changes. The demo mail transport
+  throws before delivery; the notification worker must be off and email webhooks
+  are unmounted. Normal production requirements remain in force outside this
+  profile; production demos still require secure cookies and a strong secret.
+- Demo identities expire after 24 hours and are cleaned up on the next creation
+  attempt. Creation is bounded at 100 workspaces by a database advisory lock and
+  capacity check, plus ten creation attempts per IP/hour. This is a bounded demo
+  safeguard, not a throughput or availability achievement.
+- Development CLI seeding no longer publishes a fixed password or overwrites an
+  existing shared user. It requires an operator-supplied password and creates a
+  fresh fictional identity. Production CLI seeding remains disabled.
+
+Implementation: [API demo module](../tally_api/src/modules/demo/),
+[entry and reset UI](src/features/demo/DemoControls.tsx),
+[demo operations and recovery](../tally_api/docs/demo.md),
+[visitor walkthrough](docs/demo-walkthrough.md),
+[API environment template](../tally_api/.env.demo.example),
+[web build-time template](.env.demo.example).
+The two conditional endpoints are generated from the existing route manifest;
+OpenAPI/Postman and the frontend's contract copy/hash now agree on 55 operations.
+
+### Execution evidence
+
+Local runs used Node 24.22.3, pnpm 9.15.0 and disposable PostgreSQL 16 databases.
+They did not seed or modify the existing development database. The demo browser
+run used a Next production build and the compiled API with test-profile HTTP
+cookies. It does not establish deployed HTTPS/cross-site cookie behavior.
+
+| Check                                  | Observed result                                                                                    | Evidence                                                                                                                                   |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| API unit/health                        | 95 passed in 21 files                                                                              | [Final unit log](../artifacts/phase-e-2026-11-28/api-final/api-unit.log)                                                                   |
+| Serial API integration                 | 62 passed in 22 files                                                                              | [Final integration log](../artifacts/phase-e-2026-11-28/api-final/api-integration.log)                                                     |
+| Frontend unit                          | 75 passed in 16 files                                                                              | [Unit log](../artifacts/phase-e-2026-11-28/web-unit.log)                                                                                   |
+| Demo browser                           | 2 scenarios passed: UI walkthrough and visitor/account boundary                                    | [Browser log](../artifacts/phase-e-2026-11-28/live-browser.log), [structured result](../artifacts/phase-e-2026-11-28/browser-results.json) |
+| Normal-profile live browser regression | Previous 6 scenarios passed with demo off                                                          | [Live regression](../artifacts/phase-e-2026-11-28/normal-regression/live-browser.log)                                                      |
+| Normal public/UI route regression      | Previous 14 browser checks passed, including 7 axe route scans                                     | [Public route regression](../artifacts/phase-e-2026-11-28/normal-regression/public-browser.log)                                            |
+| Demo dashboard accessibility           | Desktop and mobile WCAG 2 A/AA and 2.1 AA axe assertions passed; no horizontal mobile overflow     | [Demo suite](tests/demo/demo.spec.ts), [desktop violations](../artifacts/phase-e-2026-11-28/axe-desktop.json)                              |
+| API quality and contracts              | Schema validation/generation, migrations, lint, types, contracts, formatting and build passed      | [Final API results](../artifacts/phase-e-2026-11-28/api-final/results.json)                                                                |
+| Frontend quality and production build  | Lint, types, contract lock, formatting and production build passed                                 | [Results](../artifacts/phase-e-2026-11-28/results.json)                                                                                    |
+| Offline fallback player                | Video decoded and played; six caption cues loaded; desktop/mobile layout and axe assertions passed | [Player verification](../artifacts/phase-e-2026-11-28/showcase-verification.json)                                                          |
+
+The API commands overlap on the five health tests: 95 + 62 represents **152 unique
+API tests across 42 files**, not 157 unique tests. No new coverage percentage or
+performance improvement is claimed by this phase.
+
+The four added database lifecycle cases verify expired workspace rejection and
+scoped cascading cleanup; capacity enforcement under concurrent creation without
+partial fixtures; actual restoration of an edited owner workspace while another
+visitor's records stay unchanged; and fail-closed mail plus demo-disabled normal
+routes. Browser assertions separately verify ownership failures, reset isolation,
+CSRF requirements, account restrictions including case/trailing-slash aliases,
+and an actual JSON file download. See [lifecycle tests](../tally_api/tests/integration/demo/demo.database.test.ts).
+
+The seeded dashboard exposed a low-contrast due-today follow-up label. It now uses
+the existing text-specific danger/warning tokens. Accessibility evidence is
+automated and scoped to tested states; it does not establish universal WCAG
+conformance or human screen-reader acceptance.
+
+### Showcase assets
+
+[Open the captioned fallback player](../artifacts/phase-e-2026-11-28/showcase.html).
+It includes a real UI recording, English WebVTT captions, a transcript and six
+screenshots: entry, desktop dashboard, application notes, interviews, data export
+and a mobile dashboard. The download fixture is fictional. These assets were
+recorded locally, not on the public deployment. The
+[walkthrough guide](docs/demo-walkthrough.md) explains the same short journey.
+
+### Public acceptance and handoff
+
+| Gate                               | Current evidence / next action                                                                                                               |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Frontend URL / TLS                 | `https://tallywebsite.vercel.app/login` returned 200 over verified HTTPS                                                                     |
+| API URL / health                   | `https://tally-api-stag.onrender.com/api/v1/health` returned 503 on two probes; recover hosting/database connectivity before acceptance      |
+| CORS                               | The API health response allowed the configured frontend origin with credentials; this does not prove browser session success                 |
+| Vercel project access              | Connected project `tally` was found; preview access protection is enabled and a prior READY preview is not evidence for the current checkout |
+| Dedicated public demo              | Requires a dedicated API/database configured with the demo profile and a matching rebuilt public frontend                                    |
+| Browser cookies / refresh / logout | Local real-browser behavior verified; repeat on deployed HTTPS origins, including cross-site cookie policy                                   |
+| OAuth / email                      | Intentionally disabled in the demo; real provider acceptance remains outside this result                                                     |
+| Cold start                         | Unmeasured. A 503 is a failed health check, not a valid cold-start measurement                                                               |
+
+[Timestamped public response evidence](../artifacts/phase-e-2026-11-28/public-endpoints.json)
+records status, response time and selected headers. No Render connector was
+available, and opening its dashboard redirected to the sign-in page. Backend
+administrative access therefore requires the owner to sign in; the failing
+service was not reconfigured or declared fixed. Public production was not replaced with a
+partially working frontend. Follow the concrete
+[deployment and recovery procedure](../tally_api/docs/demo.md), then repeat the
+two-context desktop/mobile browser journey on the published URLs. That remaining
+acceptance is required before marking Phase E fully complete.
+
+On the subsequent continuation, the shared Render tab could not be read and the
+fallback browser connector reported `The browser access host is unavailable`.
+The current authenticated state could not be rechecked. Restore browser access
+to the Render dashboard before inspecting service logs or changing deployment
+configuration; no backend action was attempted through an unverified session.
+
+The [source snapshot](../artifacts/phase-e-2026-11-28/verification-scope.json)
+records repository heads plus changed working-tree hashes and the separate
+verification runs. [Document targets](../artifacts/phase-e-2026-11-28/document-links.json)
+were checked locally. Temporary databases and API/web processes were stopped;
+the existing development database was retained.
+
+Phase F can now build career documents from the local evidence and assets while
+keeping the public demo status explicit. A defensible additional capability claim
+is: “Implemented isolated, resettable demo workspaces with transactional capacity
+guards and tests for ownership, expiry, reset and disabled delivery.” Personal
+contribution wording still requires Phase F reconciliation. No real customer,
+production scale or operational availability claim is implied.
+
+## 13. Career readiness Phase F — 28 November 2026
+
+**Career documents complete.** This phase produced finished English materials
+using retained Phase D/E results. It changed documentation and portable showcase
+packaging, not application behavior. No app tests, builds, Lighthouse runs,
+benchmarks, dependency audits, database services or public health probes were
+rerun. The user's requested verification scope is preserved.
+
+| Deliverable                                                         | Content                                                                                                            |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [Career index](docs/career/README.md)                               | Review path, publication status and ownership boundaries                                                           |
+| [Frontend README](README.md) / [API README](../tally_api/README.md) | Product overview, setup, actual environment requirements, relevant commands, source/evidence links and limitations |
+| [Portfolio case study](docs/career/case-study.md)                   | Product journey, contribution, three engineering decisions, outcomes, trade-offs and lessons                       |
+| [Architecture](docs/career/architecture.md)                         | Actual browser/API/database/provider boundaries and a selected ownership ER diagram                                |
+| [Achievement register](docs/career/achievements.md)                 | Four primary and five supporting claims, source/test/result links and revision scope                               |
+| [Resume entries](docs/career/resume.md)                             | Finished full-stack, backend and frontend variants, plus a short portfolio card                                    |
+| [Interview notes](docs/career/interview-notes.md)                   | Introduction and technical explanations of auth, isolation, import, workers, measurements, testing and deployment  |
+| [Portable showcase](docs/showcase/showcase.html)                    | Existing video/captions and six screenshots, included inside the frontend repository                               |
+| [Selected evidence](docs/career/evidence/README.md)                 | Fourteen retained raw result files and hashes supporting the published claims                                      |
+
+Git author aliases inspected in both repositories are consistent with the
+`mdnuruzzamannirob` maintainer identity. This supports maintenance attribution,
+not a claim that every line was written without assistance. The documents
+explicitly identify AI-assisted implementation/review and omit invented
+contribution percentages, team leadership, commercial adoption and production
+guarantees. The four lead claims concern session coordination, transactional
+restore, isolated demo workspaces and measured runtime packaging reductions.
+
+The READMEs were reconciled with package scripts, environment templates and
+configuration code. In particular, the API example defaults to Brevo, so the new
+local setup instructions explicitly select console mail and add its required
+sender. These instructions were checked statically; no new clean-install run is
+claimed. The existing Phase D clean-build evidence remains dated to its snapshot.
+
+Selected Phase D/E assets and raw results were copied for portable documentation.
+Their [manifest](docs/career/evidence/manifest.json) preserves origin paths and
+content hashes. Only the copied HTML player's navigation links were adapted.
+An ignore exception permits these selected evidence logs to be versioned; the
+general log ignore remains in effect. API source references in the career package
+use its actual GitHub repository, while frontend references and curated results
+resolve within the frontend checkout. The full historical report still links to
+the larger paired-workspace archive.
+
+Validation is limited to changed Markdown/HTML references, heading anchors,
+fence structure, package-script references, retained-result arithmetic and copied
+file integrity. [Document validation](../artifacts/phase-f-2026-11-28/document-validation.json)
+records the exact scope; it is not another application test run. Remote GitHub
+availability was not re-probed and no documents were pushed or published.
+
+Phase E's public gate remains open, using its last recorded API 503 and browser
+access limitation rather than claiming a new observation. Hosted CI, real
+provider acceptance, production telemetry/PITR and human assistive-technology
+review remain external limitations. Personal rehearsal is also still required:
+the notes prepare the maintainer to explain the claims but cannot verify that
+understanding. These are explicit handoff actions, not unfinished document
+templates.

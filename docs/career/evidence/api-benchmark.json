@@ -1,0 +1,92 @@
+{
+  "measured_at": "2026-11-28T12:09:33.435Z",
+  "context": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "cpu": "AMD Ryzen 5 5600G with Radeon Graphics",
+    "logical_cpus": 12,
+    "memory_bytes": 13998895104,
+    "runtime_profile": "test",
+    "dataset": {
+      "owner_applications": 5000,
+      "other_owner_applications": 2500,
+      "notes": 500,
+      "interviews": 500,
+      "archived_ratio": 0.1,
+      "status_distribution": "round-robin across seven statuses"
+    },
+    "warmup_requests_per_route": 3,
+    "queryCounters": true,
+    "budget": {
+      "p95_ms": 250,
+      "error_rate": 0
+    },
+    "interpretation": "Paced local synthetic workload, not maximum capacity, production latency, or a before/after improvement claim."
+  },
+  "results": [
+    {
+      "route": "/applications?page=1&pageSize=20",
+      "requests": 36,
+      "seconds": 6.000569774000001,
+      "concurrency": 3,
+      "pacing_ms_per_lane": 500,
+      "p50_ms": 9.707550000000083,
+      "p95_ms": 18.248257000000194,
+      "throughput_rps": 5.99943028010193,
+      "error_rate": 0,
+      "statusCounts": {
+        "200": 36
+      },
+      "sql_calls": 216,
+      "sql_calls_per_request": 6
+    },
+    {
+      "route": "/applications?search=Acme&pageSize=20",
+      "requests": 36,
+      "seconds": 5.997683775,
+      "concurrency": 3,
+      "pacing_ms_per_lane": 500,
+      "p50_ms": 29.111135999999533,
+      "p95_ms": 42.91638100000091,
+      "throughput_rps": 6.002317119495017,
+      "error_rate": 0,
+      "statusCounts": {
+        "200": 36
+      },
+      "sql_calls": 216,
+      "sql_calls_per_request": 6
+    },
+    {
+      "route": "/dashboard",
+      "requests": 36,
+      "seconds": 5.999235550000002,
+      "concurrency": 3,
+      "pacing_ms_per_lane": 500,
+      "p50_ms": 17.306930999999167,
+      "p95_ms": 23.231144999997923,
+      "throughput_rps": 6.00076454740971,
+      "error_rate": 0,
+      "statusCounts": {
+        "200": 36
+      },
+      "sql_calls": 540,
+      "sql_calls_per_request": 15
+    },
+    {
+      "route": "/interviews?range=upcoming&pageSize=20",
+      "requests": 36,
+      "seconds": 5.998720332,
+      "concurrency": 3,
+      "pacing_ms_per_lane": 500,
+      "p50_ms": 9.657254999998258,
+      "p95_ms": 11.510554999997112,
+      "throughput_rps": 6.0012799409832525,
+      "error_rate": 0,
+      "statusCounts": {
+        "200": 36
+      },
+      "sql_calls": 180,
+      "sql_calls_per_request": 5
+    }
+  ]
+}

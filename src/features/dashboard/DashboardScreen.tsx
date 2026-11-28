@@ -327,7 +327,7 @@ export function DashboardScreen() {
                 </AppBadge>
                 <span
                   className={`flex items-center gap-1 whitespace-nowrap text-xs font-medium ${
-                    item.kind === "overdue" ? "text-danger" : "text-warning"
+                    item.kind === "overdue" ? "text-danger-text" : "text-warning-text"
                   }`}
                 >
                   {item.kind === "overdue" ? (

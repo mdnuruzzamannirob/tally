@@ -1,0 +1,13 @@
+
+> @tally/web@0.1.0 test /tmp/vscode-agent-codex-sandbox-H0LzGC/tally-phase-b-web-qdo5h30p
+> vitest run
+
+
+ RUN  v4.1.12 /tmp/vscode-agent-codex-sandbox-H0LzGC/tally-phase-b-web-qdo5h30p
+
+
+ Test Files  16 passed (16)
+      Tests  75 passed (75)
+   Start at  18:49:02
+   Duration  7.25s (transform 3.14s, setup 6.13s, import 43.77s, tests 3.63s, environment 10.65s)
+

@@ -3,6 +3,8 @@
 Maintained entry points:
 
 - [Project setup](../README.md)
+- [Career showcase package](career/README.md)
+- [Demo walkthrough](demo-walkthrough.md)
 - [Deployment](deployment.md)
 - [API contract](../contracts/README.md)
 - [Verification evidence](../PROJECT_METRICS_INVENTORY.md)
