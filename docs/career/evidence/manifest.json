@@ -1,0 +1,115 @@
+{
+  "purpose": "Selected unchanged Phase D/E evidence copied for portable documentation; showcase HTML has adjusted navigation links",
+  "files": [
+    {
+      "destination": "showcase/01-demo-entry.png",
+      "source": "artifacts/phase-e-2026-11-28/01-demo-entry.png",
+      "sha256": "0d857f44fba3dc291cfe9e2b1e24d4b8d509e6bcc02360f49ab632be6d2cc516"
+    },
+    {
+      "destination": "showcase/02-dashboard-desktop.png",
+      "source": "artifacts/phase-e-2026-11-28/02-dashboard-desktop.png",
+      "sha256": "b14f848bf032b7a8fbd7f93322819521337910d388dd898e7f4265a7f6552968"
+    },
+    {
+      "destination": "showcase/03-application-notes.png",
+      "source": "artifacts/phase-e-2026-11-28/03-application-notes.png",
+      "sha256": "22cabcc1748f3fdc077f1e2ec6c1bd5ed41eecce9f7f225074dd5a5682eea07d"
+    },
+    {
+      "destination": "showcase/04-interviews.png",
+      "source": "artifacts/phase-e-2026-11-28/04-interviews.png",
+      "sha256": "84667d475bf0e138b194542a8231415029fae664c17fe3e3a1d549eef5bd7ff3"
+    },
+    {
+      "destination": "showcase/05-export.png",
+      "source": "artifacts/phase-e-2026-11-28/05-export.png",
+      "sha256": "693599c8eb00094cc7de5738bc59b90b44866420c3d2c51d0c4bced554e82352"
+    },
+    {
+      "destination": "showcase/06-dashboard-mobile.png",
+      "source": "artifacts/phase-e-2026-11-28/06-dashboard-mobile.png",
+      "sha256": "9a6bccb038b2f04b2c0289505702e3a1ae3df754d574d9776b2ef3f650138e89"
+    },
+    {
+      "destination": "showcase/walkthrough.webm",
+      "source": "artifacts/phase-e-2026-11-28/walkthrough.webm",
+      "sha256": "d06e863cb2c221edf488a489dedff935a35f6059bb709ec5ee366e872f05c775"
+    },
+    {
+      "destination": "showcase/walkthrough.vtt",
+      "source": "artifacts/phase-e-2026-11-28/walkthrough.vtt",
+      "sha256": "fa4f7180cb0ea2896f13e571e25e6225f701f06e61b796f3924a9cadc2ca0b0a"
+    },
+    {
+      "destination": "career/evidence/api-unit.log",
+      "source": "artifacts/phase-e-2026-11-28/api-final/api-unit.log",
+      "sha256": "66c1c1aea4f93a09eadea32586e80dc15ac9cae3bbaf43e6d764ffa4f0a0850e"
+    },
+    {
+      "destination": "career/evidence/api-integration.log",
+      "source": "artifacts/phase-e-2026-11-28/api-final/api-integration.log",
+      "sha256": "0edf9dc763c5d31cc469bc0f05e17179785d41925c94cb1527c11366ecc8ba84"
+    },
+    {
+      "destination": "career/evidence/web-unit.log",
+      "source": "artifacts/phase-e-2026-11-28/web-unit.log",
+      "sha256": "199c986c7319b9c2675b66835a2aa824fe4bce6bfeb6ec57c375f51bc14b5092"
+    },
+    {
+      "destination": "career/evidence/demo-browser.log",
+      "source": "artifacts/phase-e-2026-11-28/live-browser.log",
+      "sha256": "1f623f9cd1c09f18eaf5d28e7237f33fc904571516986632cfc0ac2d31259dd5"
+    },
+    {
+      "destination": "career/evidence/normal-browser.log",
+      "source": "artifacts/phase-e-2026-11-28/normal-regression/live-browser.log",
+      "sha256": "3ed30e83667acc4609ca06beea374a5defd02997c4304b0817935d1c032ce896"
+    },
+    {
+      "destination": "career/evidence/public-browser.log",
+      "source": "artifacts/phase-e-2026-11-28/normal-regression/public-browser.log",
+      "sha256": "6cf288efedc2844c602362f1e81ccca13a8bf6b008947d08516e4fd3d8f070c3"
+    },
+    {
+      "destination": "career/evidence/runtime-before.json",
+      "source": "artifacts/phase-d-2026-11-28/runtime-image-before.json",
+      "sha256": "c29df8c991613e35fd361dddf23acc26c2ebab920e018cd3ed5a0cc70fcdc969"
+    },
+    {
+      "destination": "career/evidence/runtime-after.json",
+      "source": "artifacts/phase-d-2026-11-28/pruned-runtime-results.json",
+      "sha256": "5e535dd782387a369eed437387bc9eaa9983e737dbfceb41a409c9435c0d2836"
+    },
+    {
+      "destination": "career/evidence/api-benchmark.json",
+      "source": "artifacts/phase-d-2026-11-28/api-benchmark.json",
+      "sha256": "911120dad9c9261580a6af4fdcdd224ae4c181bddad28ee30e8dccb97826726c"
+    },
+    {
+      "destination": "career/evidence/database-recovery.json",
+      "source": "artifacts/phase-d-2026-11-28/database-recovery.json",
+      "sha256": "ba7f796da497f6ccdc67e0043209c72b427632536d029970968b0d9472b4c0cf"
+    },
+    {
+      "destination": "career/evidence/lighthouse-medians.json",
+      "source": "artifacts/phase-d-2026-11-28/lighthouse-medians.json",
+      "sha256": "f41f3ad52be4760413379c1a4c482bdd52f8026cf30a34e31e2553862e5cf332"
+    },
+    {
+      "destination": "career/evidence/phase-d-scope.json",
+      "source": "artifacts/phase-d-2026-11-28/verification-scope.json",
+      "sha256": "c571eedbcf3f636a7a1f0d116467c6cb5587d1af78b7b012535091851ae93e63"
+    },
+    {
+      "destination": "career/evidence/phase-e-scope.json",
+      "source": "artifacts/phase-e-2026-11-28/verification-scope.json",
+      "sha256": "32956b08fac3e5367749749593f44ce85f7f471cda78938623f326bc29101288"
+    },
+    {
+      "destination": "career/evidence/public-endpoints.json",
+      "source": "artifacts/phase-e-2026-11-28/public-endpoints.json",
+      "sha256": "eced93c1bf4255b5893c160839c72cbcc5711893adcb163ff50c20f5b9c305b6"
+    }
+  ]
+}

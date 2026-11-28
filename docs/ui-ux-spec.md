@@ -3,7 +3,7 @@
 ## Job Application Tracker
 
 **Version:** 1.1
-**Status:** Final for MVP
+**Status:** Design reference; not a verified release sign-off
 **Replaces:** Version 1.0
 **Related Document:** Product Requirements Document v1.1
 **Applies To:** Next.js frontend, TypeScript, installable PWA

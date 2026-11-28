@@ -5,12 +5,12 @@ import { getAuthRedirect } from "@/lib/auth-redirect";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
-import { AppButton, AppCheckbox, AppField, AppInput, toast } from "@/components/app-ui";
+import { AppButton, AppField, AppInput, toast } from "@/components/app-ui";
 import { webEnv } from "@/lib/env";
 import {
   useForgotPasswordMutation,
@@ -23,6 +23,7 @@ import { setSession } from "@/store/slices/auth.slice";
 
 import { EmailInput, PasswordInput, PasswordStrength, SocialButtons } from "./AuthControls";
 import { AuthCard, AuthDivider, AuthFooter, AuthHeader, AuthLayout } from "./AuthLayout";
+import { DemoEntry } from "@/features/demo/DemoControls";
 
 const emailSchema = z.string().trim().email("Enter a valid email address.");
 const passwordSchema = z
@@ -53,8 +54,11 @@ function SocialLogin() {
 }
 
 export function LoginForm() {
+  return webEnv.NEXT_PUBLIC_DEMO_MODE === "true" ? <DemoEntry /> : <PasswordLoginForm />;
+}
+
+function PasswordLoginForm() {
   const router = useRouter();
-  const params = useSearchParams();
   const dispatch = useAppDispatch();
   const [login, { isLoading }] = useLoginMutation();
   const oauthErrorShown = useRef(false);
@@ -66,13 +70,14 @@ export function LoginForm() {
   } = useForm<z.infer<typeof loginSchema>>({ resolver: zodResolver(loginSchema), mode: "onBlur" });
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
     if (params.get("oauth") === "error" && !oauthErrorShown.current) {
       oauthErrorShown.current = true;
       toast.error(
         "Social sign-in failed. Please check that your account email is verified with your provider.",
       );
     }
-  }, [params]);
+  }, []);
 
   const onSubmit = async (values: { email: string; password: string }) => {
     try {
@@ -148,7 +153,6 @@ export function LoginForm() {
 export function RegisterForm() {
   const router = useRouter();
   const [registerUser, { isLoading }] = useRegisterMutation();
-  const [terms, setTerms] = useState(false);
   const [password, setPassword] = useState("");
   const {
     register,
@@ -162,10 +166,6 @@ export function RegisterForm() {
   const confirmPasswordField = register("confirmPassword");
 
   const onSubmit = async (values: z.infer<typeof registerSchema>) => {
-    if (!terms) {
-      toast.error("Please agree to the Terms and Privacy Policy.");
-      return;
-    }
     try {
       const { confirmPassword: _confirmPassword, ...payloadValues } = values;
       const payload = { ...payloadValues, name: values.name?.trim() || undefined };
@@ -240,24 +240,7 @@ export function RegisterForm() {
               autoComplete="new-password"
               placeholder="Repeat your password"
             />
-          </AppField>{" "}
-          <AppCheckbox
-            checked={terms}
-            label={
-              <span>
-                I agree to the{" "}
-                <Link className="text-primary hover:underline" href="#">
-                  Terms
-                </Link>{" "}
-                &{" "}
-                <Link className="text-primary hover:underline" href="#">
-                  Privacy Policy
-                </Link>
-              </span>
-            }
-            onCheckedChange={(value) => setTerms(value === true)}
-            size="sm"
-          />
+          </AppField>
           <AppButton className="h-10 w-full" loading={isLoading} type="submit">
             {isLoading ? "Creating account..." : "Create account"}
           </AppButton>

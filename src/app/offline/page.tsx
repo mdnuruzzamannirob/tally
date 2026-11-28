@@ -1,12 +1,12 @@
 "use client";
 
-import { RefreshCw, WifiOff } from "lucide-react";
 import { AppButton, AppCard } from "@/components/app-ui";
+import { RefreshCw, WifiOff } from "lucide-react";
 
 export default function OfflinePage() {
   return (
-    <main className="flex min-h-[100dvh] items-center justify-center bg-background px-4 py-10">
-      <AppCard className="w-full max-w-[420px] text-center" padding="lg">
+    <main className="flex min-h-dvh items-center justify-center bg-background px-4 py-10">
+      <AppCard className="w-full max-w-105 text-center" padding="lg">
         <span className="mx-auto grid size-12 place-items-center rounded-full bg-warning-soft text-warning-text">
           <WifiOff className="size-6" />
         </span>

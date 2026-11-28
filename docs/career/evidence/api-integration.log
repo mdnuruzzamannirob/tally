@@ -1,0 +1,53 @@
+
+> @tally/api@0.1.0 test:integration /home/mdnuruzzaman/Projects/tally/tally_api
+> cross-env REQUIRE_TEST_DATABASE=true vitest run tests/integration --no-file-parallelism
+
+
+ RUN  v4.1.12 /home/mdnuruzzaman/Projects/tally/tally_api
+
+{"level":40,"time":1795870474258,"pid":501722,"hostname":"md-nuruzzaman-work-pc","requestId":"4167f1f0-78d7-418c-ab42-516d0695a9be","statusCode":400,"code":"INVALID_OR_EXPIRED_TOKEN","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870475322,"pid":501722,"hostname":"md-nuruzzaman-work-pc","requestId":"eb247d83-6ad7-4086-88c6-75b65c0b0b4f","statusCode":409,"code":"CONFLICT","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870476621,"pid":501796,"hostname":"md-nuruzzaman-work-pc","requestId":"cd7f819c-0932-4df7-9c3e-452d09c50252","statusCode":401,"code":"UNAUTHORIZED","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870476980,"pid":501796,"hostname":"md-nuruzzaman-work-pc","requestId":"710ca19d-8048-4638-b847-1db2667344f5","statusCode":401,"code":"UNAUTHORIZED","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870478416,"pid":501835,"hostname":"md-nuruzzaman-work-pc","requestId":"a7ccf18d-f910-441e-b106-832fff57fea2","statusCode":401,"code":"UNAUTHORIZED","errorName":"ApiError","msg":"Request failed"}
+{"level":50,"time":1795870479004,"pid":501835,"hostname":"md-nuruzzaman-work-pc","requestId":"8c7e405c-f932-476f-ae6a-e9e9ff84a5a4","statusCode":503,"code":"DEMO_BUSY","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870479203,"pid":501835,"hostname":"md-nuruzzaman-work-pc","requestId":"65acb6c5-acd9-49b4-96b3-9660be96f184","statusCode":404,"code":"NOT_FOUND","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870480179,"pid":501891,"hostname":"md-nuruzzaman-work-pc","requestId":"3a6c42ac-f58a-4497-a656-69717dfe0306","statusCode":400,"code":"INVALID_OR_EXPIRED_TOKEN","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870480373,"pid":501891,"hostname":"md-nuruzzaman-work-pc","requestId":"642fe527-55dc-4ee2-b7e4-5f3afe460721","statusCode":400,"code":"INVALID_OR_EXPIRED_TOKEN","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870480568,"pid":501891,"hostname":"md-nuruzzaman-work-pc","requestId":"a2a1b5cc-dc11-48c9-8e5b-b09590a61f22","statusCode":409,"code":"CONFLICT","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870481206,"pid":501905,"hostname":"md-nuruzzaman-work-pc","requestId":"84891632-f14c-4d96-9a09-a6855e1d33b5","statusCode":400,"code":"BAD_REQUEST","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870481217,"pid":501905,"hostname":"md-nuruzzaman-work-pc","requestId":"2b24b83c-d8e8-4192-8e3f-f04ea40b08d3","statusCode":400,"code":"VALIDATION_ERROR","errorName":"ZodError","msg":"Request failed"}
+{"level":40,"time":1795870481223,"pid":501905,"hostname":"md-nuruzzaman-work-pc","requestId":"7c3a222d-383c-418d-be39-8f5de1826dc9","statusCode":400,"code":"VALIDATION_ERROR","errorName":"ZodError","msg":"Request failed"}
+{"level":40,"time":1795870481227,"pid":501905,"hostname":"md-nuruzzaman-work-pc","requestId":"a7fe81bb-50fb-4261-9354-3e127c84bab2","statusCode":404,"code":"NOT_FOUND","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870481255,"pid":501905,"hostname":"md-nuruzzaman-work-pc","requestId":"bb704410-f957-4d94-9ea7-40a9371d8a12","statusCode":400,"code":"VALIDATION_ERROR","errorName":"ZodError","msg":"Request failed"}
+{"level":40,"time":1795870481315,"pid":501905,"hostname":"md-nuruzzaman-work-pc","requestId":"081baaf1-4a10-40ce-92ad-d5e8f9b0f7ea","statusCode":400,"code":"VALIDATION_ERROR","errorName":"ZodError","msg":"Request failed"}
+{"level":40,"time":1795870481334,"pid":501905,"hostname":"md-nuruzzaman-work-pc","requestId":"7ee6a2b1-fb37-456b-9acf-0414d03b2843","statusCode":409,"code":"CONFLICT","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870481341,"pid":501905,"hostname":"md-nuruzzaman-work-pc","requestId":"c27b94c0-abc1-4f3b-a81a-c0d58f5bff90","statusCode":404,"code":"NOT_FOUND","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870481995,"pid":501942,"hostname":"md-nuruzzaman-work-pc","requestId":"bf647dc1-5152-4a53-934f-5c36efe22441","statusCode":400,"code":"VALIDATION_ERROR","errorName":"ZodError","msg":"Request failed"}
+{"level":40,"time":1795870482005,"pid":501942,"hostname":"md-nuruzzaman-work-pc","requestId":"f7e2dd05-1a83-4f46-a9fa-b08d38dda693","statusCode":400,"code":"VALIDATION_ERROR","errorName":"ZodError","msg":"Request failed"}
+{"level":50,"time":1795870482055,"pid":501942,"hostname":"md-nuruzzaman-work-pc","requestId":"98b45635-d1ad-4b0f-9b3a-1ee290e07fe9","statusCode":500,"code":"INTERNAL_ERROR","errorName":"Error","msg":"Request failed"}
+{"level":40,"time":1795870482660,"pid":501960,"hostname":"md-nuruzzaman-work-pc","event":"google_oauth_callback_failed","msg":"OAuth callback failed"}
+{"level":40,"time":1795870482685,"pid":501960,"hostname":"md-nuruzzaman-work-pc","event":"google_oauth_callback_failed","msg":"OAuth callback failed"}
+{"level":40,"time":1795870482718,"pid":501960,"hostname":"md-nuruzzaman-work-pc","requestId":"fa9bcd5c-f4a2-4f4d-be4d-75ae0e9babd8","statusCode":409,"code":"CONFLICT","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870483317,"pid":501973,"hostname":"md-nuruzzaman-work-pc","requestId":"a53f9ab2-76f6-4ade-8482-e3648b3aea5a","statusCode":409,"code":"CONFLICT","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870483351,"pid":501973,"hostname":"md-nuruzzaman-work-pc","requestId":"2bf80c19-2655-48a7-8ae9-9f221306ece4","statusCode":404,"code":"NOT_FOUND","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870483397,"pid":501973,"hostname":"md-nuruzzaman-work-pc","requestId":"f1bd49fa-9724-4022-99fc-5bda034946bb","statusCode":400,"code":"BAD_REQUEST","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870484072,"pid":502010,"hostname":"md-nuruzzaman-work-pc","requestId":"5d4ea84c-83d2-44b8-b405-eb6a6c283dea","statusCode":404,"code":"NOT_FOUND","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870485487,"pid":502071,"hostname":"md-nuruzzaman-work-pc","requestId":"dadc2fb0-0bc8-439b-ba5f-2231e158b02e","statusCode":404,"code":"NOT_FOUND","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870485491,"pid":502071,"hostname":"md-nuruzzaman-work-pc","requestId":"08270e3d-0e70-476d-872b-f42380581a5f","statusCode":404,"code":"NOT_FOUND","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870485494,"pid":502071,"hostname":"md-nuruzzaman-work-pc","requestId":"53455be0-d12b-4c57-bbab-50d9812052dd","statusCode":404,"code":"NOT_FOUND","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870486087,"pid":502094,"hostname":"md-nuruzzaman-work-pc","requestId":"78274fbf-791e-44d0-b7f8-a86e5bfd40f3","statusCode":400,"code":"VALIDATION_ERROR","errorName":"ZodError","msg":"Request failed"}
+{"level":40,"time":1795870486120,"pid":502094,"hostname":"md-nuruzzaman-work-pc","requestId":"b491f130-dcd0-4c05-ac76-5e383ddc976a","statusCode":400,"code":"VALIDATION_ERROR","errorName":"ZodError","msg":"Request failed"}
+{"level":40,"time":1795870487347,"pid":502121,"hostname":"md-nuruzzaman-work-pc","event":"github_oauth_callback_failed","msg":"OAuth callback failed"}
+{"level":40,"time":1795870487359,"pid":502121,"hostname":"md-nuruzzaman-work-pc","event":"github_oauth_callback_failed","msg":"OAuth callback failed"}
+{"level":40,"time":1795870489179,"pid":502249,"hostname":"md-nuruzzaman-work-pc","statusCode":401,"code":"UNAUTHORIZED","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870489226,"pid":502249,"hostname":"md-nuruzzaman-work-pc","statusCode":400,"code":"BAD_REQUEST","errorName":"ApiError","msg":"Request failed"}
+{"level":50,"time":1795870490659,"pid":502317,"hostname":"md-nuruzzaman-work-pc","requestId":"719523f1-9b73-481d-bd2b-0765ed2a33f8","statusCode":503,"code":"SERVICE_UNAVAILABLE","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870490665,"pid":502317,"hostname":"md-nuruzzaman-work-pc","requestId":"c7831e2c-6ed2-4520-9d8f-d2aba67b0c11","statusCode":404,"code":"NOT_FOUND","errorName":"ApiError","msg":"Request failed"}
+{"level":40,"time":1795870490706,"pid":502317,"hostname":"md-nuruzzaman-work-pc","requestId":"9611af9e-974e-4378-b9b7-4b76601a5510","statusCode":400,"code":"BAD_REQUEST","errorName":"SyntaxError","msg":"Request failed"}
+
+ Test Files  22 passed (22)
+      Tests  62 passed (62)
+   Start at  18:54:32
+   Duration  18.35s (transform 535ms, setup 206ms, import 6.16s, tests 9.91s, environment 2ms)
+

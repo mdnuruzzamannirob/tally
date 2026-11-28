@@ -1,4 +1,3 @@
-# Shared compositions
+# Shared branding
 
-Cross-feature page headers, pagination, confirmation, and error compositions
-belong here.
+[TallyLogo](TallyLogo.tsx) renders the shared wordmark. Reusable controls and page compositions live in [app-ui](../app-ui/); feature forms stay with their feature implementation.

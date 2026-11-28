@@ -1,6 +1,7 @@
 "use client";
 
 import { getErrorMessage } from "@/lib/api-error";
+import { webEnv } from "@/lib/env";
 import { ChangeEvent, useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import {
@@ -132,7 +133,9 @@ function Password({
 }
 
 export function SettingsUI() {
-  const [active, setActive] = useState<Section>("profile");
+  const [active, setActive] = useState<Section>(
+    webEnv.NEXT_PUBLIC_DEMO_MODE === "true" ? "data" : "profile",
+  );
   const { setTheme } = useTheme();
   const dispatch = useAppDispatch();
   const user = useAppSelector((state) => state.auth.user);
@@ -266,18 +269,23 @@ export function SettingsUI() {
       aria-label="Settings sections"
       className="settings-nav flex gap-1 overflow-x-auto border-b border-border pb-px lg:block lg:border-0"
     >
-      {sections.map(({ id, label, icon: Icon }) => (
-        <button
-          aria-current={active === id ? "page" : undefined}
-          className={`settings-tab flex shrink-0 items-center gap-2 px-3 py-2 text-sm font-medium ${active === id ? "is-active" : ""}`}
-          key={id}
-          onClick={() => setActive(id)}
-          type="button"
-        >
-          <Icon className="size-4" />
-          {label}
-        </button>
-      ))}
+      {sections
+        .filter(
+          ({ id }) =>
+            webEnv.NEXT_PUBLIC_DEMO_MODE !== "true" || (id !== "profile" && id !== "security"),
+        )
+        .map(({ id, label, icon: Icon }) => (
+          <button
+            aria-current={active === id ? "page" : undefined}
+            className={`settings-tab flex shrink-0 items-center gap-2 px-3 py-2 text-sm font-medium ${active === id ? "is-active" : ""}`}
+            key={id}
+            onClick={() => setActive(id)}
+            type="button"
+          >
+            <Icon className="size-4" />
+            {label}
+          </button>
+        ))}
     </nav>
   );
   return (
@@ -733,11 +741,13 @@ export function SettingsUI() {
                     <div>
                       <p className="text-sm font-medium">Email notifications</p>
                       <p className="text-xs text-muted-foreground">
-                        Email interview updates, reminders and follow-ups. Security emails always
-                        stay on.
+                        {webEnv.NEXT_PUBLIC_DEMO_MODE === "true"
+                          ? "Email delivery is disabled in this demo."
+                          : "Email interview updates, reminders and follow-ups. Security emails always stay on."}
                       </p>
                     </div>
                     <button
+                      disabled={webEnv.NEXT_PUBLIC_DEMO_MODE === "true"}
                       aria-checked={prefs?.notificationsEnabled ?? false}
                       aria-label="Email notifications"
                       className={`relative h-5 w-9 shrink-0 rounded-full border p-0.5 transition-colors ${prefs?.notificationsEnabled ? "border-primary bg-primary" : "border-border bg-input"}`}

@@ -17,7 +17,6 @@ export * from "./app-file-upload";
 export * from "./app-input";
 export * from "./app-kbd";
 export * from "./app-modal";
-export * from "./app-notification-menu";
 export * from "./app-multi-select";
 export * from "./app-number-input";
 export * from "./app-mobile-list";

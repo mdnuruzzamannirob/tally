@@ -1,0 +1,73 @@
+{
+  "method": "pg_dump custom-format; restore into separately created disposable database",
+  "source": "tally_phase_b",
+  "target": "tally_phase_recovery",
+  "all_table_rows_and_digests_match": true,
+  "tables": {
+    "_prisma_migrations": {
+      "rows": 6,
+      "data_digest": "5800dd8ecb8a21d152b3bc5797f1765a"
+    },
+    "application_tags": {
+      "rows": 0,
+      "data_digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "applications": {
+      "rows": 7502,
+      "data_digest": "681521c436a7f594ebe106c5fe58e75c"
+    },
+    "auth_rate_limits": {
+      "rows": 0,
+      "data_digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "email_delivery_events": {
+      "rows": 0,
+      "data_digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "email_verification_tokens": {
+      "rows": 0,
+      "data_digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "interviews": {
+      "rows": 500,
+      "data_digest": "20091d4b0de1709ce4856dd8dae51b51"
+    },
+    "notes": {
+      "rows": 501,
+      "data_digest": "0256b2f11265e30f41600848709ac0fd"
+    },
+    "notifications": {
+      "rows": 0,
+      "data_digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "oauth_accounts": {
+      "rows": 0,
+      "data_digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "oauth_states": {
+      "rows": 0,
+      "data_digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "password_reset_tokens": {
+      "rows": 0,
+      "data_digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "refresh_tokens": {
+      "rows": 32,
+      "data_digest": "9a15affca1540f97895c6a8335b6e80c"
+    },
+    "status_history": {
+      "rows": 4285,
+      "data_digest": "0faced60b108fd873e755fc1b348b5e6"
+    },
+    "tags": {
+      "rows": 0,
+      "data_digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "users": {
+      "rows": 3,
+      "data_digest": "435300f3810b06d355c781edb14a2ddd"
+    }
+  },
+  "scope": "Synthetic local fixtures only; real provider-managed backup retention/PITR is not tested"
+}

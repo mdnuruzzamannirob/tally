@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.292
+Start a private sample workspace. The dashboard summarizes fictional applications and upcoming interviews.
+
+2
+00:00:06.292 --> 00:00:14.933
+Open an application, change its status and save an interview preparation note. Changes persist through the API.
+
+3
+00:00:14.933 --> 00:00:20.003
+Review the completed phone screen and upcoming technical interview. All people and companies are fictional.
+
+4
+00:00:20.003 --> 00:00:25.254
+Export the workspace as JSON. CSV export and JSON import are available in the same Data panel.
+
+5
+00:00:25.254 --> 00:00:31.187
+The same workflow is available on mobile with bottom navigation and no horizontal overflow.
+
+6
+00:00:31.187 --> 00:00:36.554
+Restore your sample data at any time. Reset affects only this visitor; workspaces expire after 24 hours.

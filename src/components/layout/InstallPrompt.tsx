@@ -15,7 +15,8 @@ function isInstalledApp(): boolean {
   return (
     window.matchMedia("(display-mode: standalone)").matches ||
     // Safari iOS exposes the installed state through this non-standard flag.
-    ("standalone" in navigator && Boolean((navigator as Navigator & { standalone?: boolean }).standalone))
+    ("standalone" in navigator &&
+      Boolean((navigator as Navigator & { standalone?: boolean }).standalone))
   );
 }
 

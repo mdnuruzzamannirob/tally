@@ -1,5 +1,7 @@
 # Refactor Baseline
 
+> Historical planning snapshot. Status tables and old test results below are not current verification. See [the documentation index](README.md) for maintained setup and evidence references.
+
 ## Phase 0 status
 
 - Existing staged changes preserved:
