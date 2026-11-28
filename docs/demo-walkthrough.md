@@ -1,12 +1,42 @@
-# Tally demo walkthrough
+# Tally reviewer walkthrough
+
+The production application uses normal accounts. Reviewers can watch the
+[recording](showcase/walkthrough.webm) and inspect the
+[screenshots](showcase/) without signing in. The recording demonstrates an
+optional isolated demo profile, not the current production account policy.
+
+## Test the normal application
+
+The normal GitHub/account workflow was verified after Supabase recovery on
+29 November 2026; consult the
+[latest status](../PROJECT_METRICS_INVENTORY.md#14-hosted-release-follow-up--29-november-2026-asiadhaka).
+Email delivery and Google OAuth were not acceptance-tested in that check.
+
+1. Open [the live login page](https://tallywebsite.vercel.app/login). Register
+   with an email you control and complete verification, or use an available
+   social sign-in. Each reviewer owns their own account; there is no shared
+   test password or access to another user's records.
+2. Create a fictional application, such as Cedar Atlas / Full Stack Developer.
+   Change its status and add an interview preparation note.
+3. Schedule a fictional interview and inspect the dashboard and interview list.
+4. Open **Settings → Data** and export JSON or CSV. Use only your own test data.
+   Import replaces the current workspace, so test it only in a fresh test account
+   after exporting anything you need to retain.
+5. Check the same workflow at a mobile viewport, then sign out and back in to
+   inspect persistence. Archive or delete only the fictional records you added.
+
+Normal user accounts do not expire after 24 hours and do not have a sample-data
+reset button. Those behaviors belong only to the optional isolated profile below.
+
+## Optional isolated profile shown in the recording
 
 Use **Try demo** on the demo login page. There is no shared account or password.
 Your workspace contains fictional companies, people, applications and interviews.
 Use sample information only; workspaces expire after 24 hours and emails are not
-sent. Public deployment acceptance is tracked in the
+sent. Profile verification is tracked in the
 [evidence inventory](../PROJECT_METRICS_INVENTORY.md), not implied by these steps.
 
-## Suggested walkthrough
+### Recorded walkthrough
 
 1. **Dashboard:** review seven unarchived applications, the status distribution,
    a follow-up and one upcoming interview. An eighth application is archived.

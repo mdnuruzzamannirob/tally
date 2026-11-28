@@ -4,10 +4,21 @@ Tally is a full-stack job application tracker built with Next.js, React,
 TypeScript, Express, Prisma and PostgreSQL. This package explains the product,
 engineering decisions and evidence behind its resume claims.
 
-**Publication status — 28 November 2026:** local implementation and recorded
-workflows are verified. Public demo acceptance is pending: the last API health
-probe returned 503. No new app tests or measurements were run to write this
-documentation package; results below come from retained Phase D/E evidence.
+**Documentation baseline — 28 November 2026:** local implementation and recorded
+workflows were verified. No app suites or benchmarks were rerun solely to write
+this package; its original measurements come from retained Phase D/E evidence.
+The subsequent live release update is recorded below.
+
+Production is a normal account-based application. The
+[recruiter guide](../demo-walkthrough.md) offers the recording and instructions
+for trying features through a reviewer's own account. The isolated demo-only
+profile remains optional and is not the production account policy.
+
+**Release update — 29 November 2026:** hosted API/frontend CI passed, the
+frontend is deployed on its public domain, and Supabase recovery restored API
+health. A real normal-account GitHub/login/data/session/mobile journey was
+checked. See the [release follow-up](../../PROJECT_METRICS_INVENTORY.md#14-hosted-release-follow-up--29-november-2026-asiadhaka)
+for scope and remaining provider/download acceptance limitations.
 
 ## Start here
 
@@ -47,5 +58,6 @@ links to the larger paired-workspace artifact archive. The
 When publishing on a portfolio site, host the selected assets with the player.
 GitHub displays Markdown and images; its HTML source view is not a hosted player.
 The [video file](../showcase/walkthrough.webm) is also available directly.
-Do not advertise the current public app URL as a working demo until deployment
-acceptance passes. This package has not been pushed or published by this task.
+The public app uses normal accounts; do not present the recording's optional
+demo-only policy as its production behavior. The package is published with the
+frontend source, and the release report records what was actually checked live.

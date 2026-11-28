@@ -63,7 +63,8 @@ Next.js · React · TypeScript · RTK Query · Tailwind CSS · Playwright
 interviews, notes and follow-ups. Engineering work includes coordinated browser
 sessions, owner-scoped data access, transactional backup restoration and isolated
 recruiter demo workspaces. Includes a recorded walkthrough and linked local
-verification evidence. Public demo deployment acceptance is pending.
+verification evidence. The normal live GitHub/account workflow was checked;
+remaining provider and download limits are documented in the release report.
 
 ## Evidence mapping
 

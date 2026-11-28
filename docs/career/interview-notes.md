@@ -12,7 +12,9 @@ preparation and follow-ups into one workspace. The most useful engineering work
 was around failure boundaries: coordinating refresh/logout across tabs, keeping
 records owner-scoped, and making backup replacement transactional. I also added
 isolated fictional demo workspaces and improved runtime packaging. The current
-evidence is local; public API deployment acceptance is still pending. This is an
+evidence combines local checks with a verified normal live GitHub/account flow.
+Supabase recovery restored public API health; further provider delivery checks
+remain separate. This is an
 independent project developed with AI coding assistance.”
 
 ## Why two applications and a relational database?
@@ -131,17 +133,20 @@ Follow: [evidence register](achievements.md).
 
 ## What is still open operationally?
 
-The last public API health probe returned 503. The root cause was not established,
-and Render dashboard access was unavailable. Recover the backend and configure
-the dedicated demo, then verify browser cookies, refresh/logout and the workflow
-on the actual HTTPS origins. Hosted CI, live OAuth/email acceptance, field
-telemetry and production backup/PITR policy remain separate gates. The local
+The API initially returned 503 because its Supabase project was paused. Resuming
+the existing project restored health to 200; no credentials or schema needed to
+change. All six migrations were already applied. Hosted CI and the normal live
+GitHub login, cookie refresh/logout, application/status/note persistence,
+archiving and mobile layout were verified. Email delivery, Google OAuth, private
+backup download completion, field telemetry and production backup/PITR policy
+remain separate checks. The local
 16-table restore rehearsal verifies mechanics, not production disaster recovery.
 
 ## What would you change next?
 
-First close public deployment acceptance so reviewers can use the demo directly.
-For frontend depth, investigate the measured mobile blocking work and extend
+Keep normal accounts enabled and use the README's reviewer walkthrough rather
+than replacing production with the isolated demo profile. Complete the remaining
+provider/download checks. For frontend depth, investigate the measured mobile blocking work and extend
 human keyboard/screen-reader review. For a real product rollout, use observed
 traffic and failure rates to decide whether the worker needs its own process or
 infrastructure. Do not propose Kubernetes, microservices or AI features without

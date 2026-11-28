@@ -35,7 +35,8 @@ Dashed provider paths are configured integrations, not evidence of live provider
 acceptance. In demo mode, account/OAuth actions and webhooks are disabled, the
 worker is off, and the mail transport fails closed. Hosting TLS termination sits
 outside the process. Render is the existing API host; Vercel is the existing web
-host. The current public end-to-end deployment is not accepted as working.
+host. The normal live GitHub/account/session/data workflow was verified after
+Supabase recovery; extended provider and download limits are recorded separately.
 
 ## Session boundary
 

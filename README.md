@@ -21,10 +21,32 @@ ECharts, Vitest and Playwright.
   [API repository](https://github.com/mdnuruzzamannirob/tally_api)
 
 The recording uses the real local API/PostgreSQL stack and fictional data.
-**Public demo acceptance is pending:** the last API health probe returned 503 on
-28 November 2026. The existing public deployment is not advertised here as a
-working demo. Recorded assets and paired-workspace evidence links must be
-included or hosted when publishing this README outside the paired workspace.
+Production remains a normal account-based application, with signup, verified
+login and configured OAuth/email features. The optional isolated demo profile is
+not enabled on the normal service.
+
+## For recruiters
+
+1. Start with the [38-second recording](docs/showcase/walkthrough.webm),
+   [English captions](docs/showcase/walkthrough.vtt) or
+   [screenshots](docs/showcase/). No account is needed to review these assets.
+2. To test interactively, open [Tally](https://tallywebsite.vercel.app/login),
+   create your own account and complete email verification, or use a configured
+   social sign-in. No shared credentials are published.
+3. Add a fictional application, change its status, save a preparation note,
+   schedule an interview and export your own JSON/CSV data. The
+   [reviewer guide](docs/demo-walkthrough.md) gives the exact flow.
+
+**Verified live workflow — 29 November 2026:** Supabase was resumed after a
+pause; API health is 200. GitHub sign-in, cookie refresh/logout, application and
+note persistence, archiving and the mobile layout were checked on the live app.
+JSON export returned 200; file-download completion was not observable in the
+integrated browser. Email/password signup delivery and Google OAuth were not
+acceptance-tested in this recovery check. See the
+[latest release report](PROJECT_METRICS_INVENTORY.md#14-hosted-release-follow-up--29-november-2026-asiadhaka)
+for the exact scope. The recording remains available independently of the API.
+GitHub displays the video/images; host the HTML player
+with its assets when using it on a separate portfolio site.
 
 ## Run locally
 

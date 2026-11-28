@@ -19,11 +19,14 @@ interview → export. The interface supports application lists and a board, sear
 filters, tags and archiving. Mobile navigation exposes the same workspace.
 Archived records remain available without inflating the active dashboard.
 
-The recruiter demo creates a private fictional workspace for each visitor,
+The optional isolated demo profile creates a private fictional workspace for each visitor,
 instead of publishing a shared password. It contains eight applications, two
 tags, notes, and completed/upcoming interviews. Visitors can edit and export their
 own records, then restore their fixture. The workspace expires after 24 hours;
 email delivery and account security actions are disabled in this profile.
+The normal production application keeps ordinary signup/login and user features;
+reviewers receive the recording and their own account-testing instructions in
+the README. The demo-only profile does not replace normal account access.
 
 [Watch the captioned local walkthrough](../showcase/showcase.html)
 or follow the [demo guide](../demo-walkthrough.md).
@@ -105,10 +108,13 @@ and data digests across 16 PostgreSQL tables in a separate target database.
 
 ## Limits and lessons
 
-The public frontend was reachable at the last check, but its API health endpoint
-returned 503. Public demo deployment and browser-cookie acceptance remain open;
-the recording is from the real local stack. Hosted CI, live OAuth/email provider
-acceptance, production telemetry and human screen-reader review are not established.
+The initial public API health check returned 503 because Supabase was paused.
+After resuming the existing project on 29 November 2026, health returned 200 and
+the normal GitHub/account/session/data/mobile workflow was checked. Hosted CI
+passed in both repositories. Google OAuth and email delivery, production
+telemetry and human screen-reader review are not established by that check.
+The export endpoint returned 200; integrated-browser download completion was not
+observable. The recording remains a real local-stack walkthrough.
 Two high development-tool dependency findings were retained in the saved audit;
 production dependency audits were clean in that dated snapshot.
 
@@ -118,6 +124,8 @@ provide a clearer engineering story than a larger feature list. A second lesson
 was to keep measurements comparable: local paced latency, lab Lighthouse scores
 and image bytes answer different questions and cannot establish production scale.
 
-The next operational priority is a working dedicated public demo. Further product
+The public service remains a normal application, with the recruiter recording
+and own-account testing instructions in its README. Remaining operational work
+is additional provider/download acceptance and ongoing monitoring. Further product
 features should follow an actual user need; this project does not currently
 justify microservices, a separate broker or an AI feature.

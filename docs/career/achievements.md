@@ -16,7 +16,8 @@ documents against those records; it did not rerun the application suites.
 A1 depends on Web Locks for cross-tab serialization; fallback coordination is
 same-tab only. It does not make outstanding access JWTs instantly revocable.
 A2 replaces portable data and creates new IDs; it does not preserve old deep links.
-A3 is locally verified; the public demo gate is still open. Its 100-workspace guard
+A3 is a locally verified optional profile; normal production uses ordinary
+accounts and the README reviewer guide. Its 100-workspace guard
 is a resource bound, not a measured concurrent-user capacity. A4 measures image
 bytes, not latency, cold starts or compressed registry downloads. The frontend
 comparison already had production dependency pruning before cache exclusion.
@@ -54,7 +55,8 @@ alongside them. They are lab scores, not real-user Web Vitals.
 ## Claims excluded from the resume copy
 
 No verified active-user count, customer adoption, hiring success, production
-uptime, field latency or maximum throughput is available. Hosted CI execution and
-live provider acceptance remain unverified. The latest saved public API health
-probe failed. Do not describe this as a production-proven SaaS, a zero-vulnerability
+uptime, field latency or maximum throughput is available. Hosted CI and the normal
+GitHub/account workflow are now verified; Google OAuth, email delivery and
+download completion retain the limits stated in the release follow-up. Supabase
+resume restored API health to 200. Do not describe this as a production-proven SaaS, a zero-vulnerability
 system, an exactly-once mail pipeline or an accessibility-certified application.

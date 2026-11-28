@@ -22,3 +22,5 @@ The complete archive contains additional per-run reports. This selection support
 the claims in the [achievement register](../achievements.md) without duplicating
 the entire archive. Absolute machine paths and fixture identifiers in the raw
 outputs describe the verification environment, not real customer usage.
+The portable HTML player's navigation and current release-status text are
+maintained documentation; they are not an unchanged raw measurement artifact.

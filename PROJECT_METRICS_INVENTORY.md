@@ -844,3 +844,161 @@ review remain external limitations. Personal rehearsal is also still required:
 the notes prepare the maintainer to explain the claims but cannot verify that
 understanding. These are explicit handoff actions, not unfinished document
 templates.
+
+## 14. Hosted release follow-up — 29 November 2026 (Asia/Dhaka)
+
+The existing Git integrations were used; no replacement hosting service was
+introduced. API `main` was pushed at `c494bf3`, and frontend `new` at `5cb60cd`.
+The frontend production branch is `main`, so a push to `new` creates a preview,
+not a production release.
+
+- [API CI passed](https://github.com/mdnuruzzamannirob/tally_api/actions/runs/46175066114)
+  on `c494bf3`, including Prisma generation/migrations, contract drift validation,
+  boundaries, lint/types/format, tests, compiled build, runtime Docker build and
+  release smoke. The existing supply-chain guard passed too.
+- The first frontend PR run failed formatting on three copied raw evidence JSON
+  files. Commit `ef607e4` adds the generated evidence JSON path to Prettier's
+  ignore rules, preserving the recorded source bytes/hashes. Application source
+  formatting remains checked. Only the affected formatting scope was checked
+  locally; no local app suite or benchmark was repeated.
+- [Frontend PR CI passed](https://github.com/mdnuruzzamannirob/tally/actions/runs/46175341446)
+  on `ef607e4`, including production build and public browser/accessibility checks.
+  The Vercel preview and supply-chain checks passed.
+- [PR #3](https://github.com/mdnuruzzamannirob/tally/pull/3) was merged into `main`
+  as `258c365`. The checked PR and merge have identical Git source trees.
+  Vercel production auto-deployment completed **READY** for that merge in about
+  91 seconds, with `tallywebsite.vercel.app` assigned. The automatically triggered
+  [production-main CI](https://github.com/mdnuruzzamannirob/tally/actions/runs/46175678762)
+  also passed.
+- Both source repositories are public. The career documents, selected evidence
+  and showcase assets are now published in frontend `main`; the API README and
+  demo implementation are published in API `main`.
+
+Hosted CI evidence is now available, replacing the earlier _unverified hosted CI_
+limitation. The earlier Phase D/E local records retain their original scope.
+The automatically configured release workflows ran on GitHub; they were not
+duplicated as fresh local test/build/benchmark runs.
+
+Post-push public probes found the API contract responding 200 with 55 operations
+and the demo endpoint documented, while `/health` returned 503. The health service
+checks database connectivity through `SELECT 1`; the process can serve static
+contract content while that database check fails. This narrows the unresolved
+problem to the database health dependency, not a missing code push. The underlying
+connection/configuration cause remains unverified.
+
+The production login page rendered correctly in a browser and called the intended
+API origin. Its anonymous `/auth/refresh` request returned 500 while the database
+health dependency was failing. No credentials were submitted and no signup,
+recovery email, OAuth authorization or user-data writes were attempted. A READY
+frontend deployment does not close the database-backed demo acceptance gate.
+
+Render still showed its sign-in page. Owner sign-in was requested so service
+logs/configuration can be inspected without requesting passwords or tokens in
+chat. No live database credentials, demo flags, account security controls or
+production database contents were changed. Dedicated demo configuration and live
+session/ownership/reset acceptance remain blocked on that access and recovery.
+
+Evidence: [API CI metadata](../artifacts/release-2026-11-29/api-ci.json),
+[frontend PR CI metadata](../artifacts/release-2026-11-29/web-ci.json),
+[merge metadata](../artifacts/release-2026-11-29/frontend-pr.json),
+[identical source trees](../artifacts/release-2026-11-29/frontend-tested-tree.json),
+[production deployment](../artifacts/release-2026-11-29/frontend-deployment.json),
+[production-main CI](../artifacts/release-2026-11-29/web-main-ci.json),
+[anonymous browser check](../artifacts/release-2026-11-29/frontend-browser.json),
+[public probes](../artifacts/release-2026-11-29/public-probes.json).
+
+### Authenticated Render follow-up
+
+Owner sign-in subsequently made the Render dashboard available. The `tally_api`
+service confirms the expected latest code deployed through its existing Git
+integration. Runtime logs showed `P2039` notification-worker errors, but the
+existing log helper omitted the underlying driver classification. Prisma documents
+`P2039` as an [unmapped driver error](https://www.prisma.io/changelog/2026-04-27),
+so that code alone did not identify a failed password, TLS setting or provider
+state.
+
+Commit `cb44306` adds bounded, secret-safe classification to the existing worker
+diagnostic helper. It emits fixed categories and allowlisted database codes,
+never raw driver messages, credentials, connection strings or SQL. Only that
+helper's test file was run locally: **12 cases passed**, including redaction and
+cyclic metadata; typecheck passed. The
+[automatically triggered hosted CI passed](https://github.com/mdnuruzzamannirob/tally_api/actions/runs/46176545251)
+and Render deployed the commit.
+
+The resulting live diagnostic is `P2039` with driver code `XX000` and an
+unclassified cause. No specific connection fix has been inferred from those
+generic codes. The current Render project contains web services, not a database
+resource; the actual database provider/dashboard was requested from the owner.
+Render Shell is unavailable on the existing free compute plan, and no upgrade
+was purchased. Existing credentials were not revealed or changed, and no schema
+or user records were modified.
+
+Render account access is therefore resolved; database-provider diagnosis and
+recovery remain open. Whether this deployment should become the isolated
+recruiter demo or retain normal account login was also requested before changing
+its profile. [Sanitized findings](../artifacts/release-2026-11-29/database-diagnostic.json)
+and [diagnostic CI metadata](../artifacts/release-2026-11-29/api-diagnostic-ci.json)
+record the current scope.
+
+Owner clarification: the database provider is **Supabase**, and production must
+retain normal accounts and user features. Recruiter demo material belongs in the
+README, with the recording/screenshots and a normal-account testing guide. The
+isolated demo-only profile is optional and will not replace the normal service.
+This revises the earlier dedicated-demo deployment requirement. Supabase GitHub
+sign-in reached the owner's MFA step; owner verification was requested before
+inspecting project status or connection configuration. No credentials are needed
+in chat.
+
+### Supabase recovery and normal-account acceptance
+
+Once the authenticated project dashboard was available, it explicitly showed the
+existing Supabase project as **paused**. The existing free-plan project was
+resumed through its dashboard. No paid upgrade, replacement database, credential
+rotation, TLS relaxation or schema change was needed. The API subsequently
+returned **200 / database connected**. A project-verified, read-only migration
+metadata query confirmed all six committed migrations applied, no pending
+migrations and the required user/application/rate-limit/notification tables.
+No migration was rerun or manually marked applied.
+
+Normal account mode remains enabled; the demo-only flags were not turned on.
+The existing HTTPS app completed a real GitHub OAuth sign-in and loaded its
+dashboard. Through that account's UI, one explicitly fictional application was
+created, its status updated and a preparation note saved. Reloading retained the
+note and completed cookie-based refresh. Only that task-created application was
+archived afterward; no permanent deletion or unrelated record change was made.
+
+| Live check                             | Result                                                               |
+| -------------------------------------- | -------------------------------------------------------------------- |
+| API health / database                  | 200 / connected                                                      |
+| Existing migration history             | Six applied; none pending; read-only inspection                      |
+| GitHub OAuth callback / dashboard      | Success                                                              |
+| Application create / status update     | 201 / 200                                                            |
+| Note create / persistence after reload | 201 / retained                                                       |
+| Cookie refresh / current user          | 200 / 200                                                            |
+| JSON export endpoint                   | 200; integrated-browser download-completion event was not observable |
+| Task fixture archive                   | 200 and Archived badge; recoverable, no permanent deletion           |
+| Mobile detail layout, 390 × 844        | Mobile navigation visible; no horizontal overflow                    |
+| Logout / return to login               | 200 / confirmed                                                      |
+
+Observer limitations were kept separate from product failures: an archive wait
+initially filtered PATCH instead of the actual POST and was corrected using the
+network result plus UI badge without repeating the archive; a success toast
+intercepted pointer logout in the background tab, while normal keyboard activation
+completed the confirmation and logout. The export response was successful, but
+download completion was not exposed by this integrated browser. No private
+backup content was copied into project evidence. Previously retained local
+production-build download checks remain dated to their original run.
+
+Recruiter instructions now offer the recording/screenshots without login and
+normal own-account testing through the live app. The optional isolated profile
+remains a documented capability, not a separate production deployment requirement.
+Email/password registration delivery, Google OAuth, actual backup-file download
+completion, reminder delivery and human assistive-technology acceptance were not
+tested in this recovery journey. They remain explicit follow-up checks rather
+than inferred successes. Personal interview rehearsal is still the maintainer's
+responsibility.
+
+Evidence: [Supabase recovery](../artifacts/release-2026-11-29/supabase-recovery.json)
+and [sanitized live normal-account journey](../artifacts/release-2026-11-29/live-normal-workflow.json).
+Only recovery-related live checks were added; the earlier local app suites,
+Lighthouse runs and benchmarks were not repeated.
