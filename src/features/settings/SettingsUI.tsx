@@ -296,7 +296,7 @@ export function SettingsUI() {
       />
       <div className="grid gap-6 lg:grid-cols-[210px_minmax(0,1fr)] lg:items-start">
         {navigation}
-        <div className="max-w-[720px]">
+        <div className="min-w-0 max-w-[720px]">
           {active === "profile" && (
             <>
               <Intro title="Profile">
@@ -445,7 +445,7 @@ export function SettingsUI() {
           )}
           {active === "tags" && (
             <>
-              <div className="mb-4 flex items-center justify-between gap-6">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="min-w-0">
                   <h2 className="text-base font-semibold">Tags</h2>
                   <p className="mt-1 text-[13px] text-muted-foreground">
@@ -463,16 +463,16 @@ export function SettingsUI() {
               </div>
               <AppCard className="overflow-hidden" padding="none">
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[460px] text-sm">
+                  <table className="w-full table-fixed text-sm">
                     <thead className="border-b border-border bg-muted/60">
                       <tr>
-                        <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                        <th className="px-3 py-3 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground sm:px-4">
                           Name
                         </th>
-                        <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                        <th className="w-16 px-3 py-3 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground sm:w-24 sm:px-4">
                           Color
                         </th>
-                        <th className="w-24 px-4 py-3 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                        <th className="w-24 px-3 py-3 text-right text-xs font-medium uppercase tracking-wide text-muted-foreground sm:px-4">
                           Actions
                         </th>
                       </tr>
@@ -484,8 +484,8 @@ export function SettingsUI() {
                             className="border-b border-border/70 last:border-0 hover:bg-muted/40"
                             key={tag.id}
                           >
-                            <td className="px-4 py-3.5 font-medium">
-                              <span className="flex items-center gap-2.5">
+                            <td className="px-3 py-3.5 font-medium sm:px-4">
+                              <span className="flex items-center gap-2.5 [overflow-wrap:anywhere]">
                                 <i
                                   className="size-2.5 rounded-full"
                                   style={{ backgroundColor: tag.color ?? "#6366f1" }}
@@ -493,7 +493,7 @@ export function SettingsUI() {
                                 {tag.name}
                               </span>
                             </td>
-                            <td className="px-4 py-3.5">
+                            <td className="px-3 py-3.5 sm:px-4">
                               <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
                                 <i
                                   className="size-4 rounded border border-border"
@@ -502,7 +502,7 @@ export function SettingsUI() {
                                 {tag.color ?? "Default"}
                               </span>
                             </td>
-                            <td className="px-4 py-3.5">
+                            <td className="px-3 py-3.5 sm:px-4">
                               <div className="flex justify-end gap-1">
                                 <AppButton
                                   aria-label={`Edit ${tag.name}`}
@@ -538,7 +538,7 @@ export function SettingsUI() {
                   </table>
                 </div>
                 {tagPages > 1 ? (
-                  <div className="flex items-center justify-between border-t border-border px-4 py-3 text-xs text-muted-foreground">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3 text-xs text-muted-foreground">
                     <span>
                       Page {tagPage} of {tagPages}
                     </span>
